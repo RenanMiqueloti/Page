@@ -3,6 +3,7 @@ import { FaLinkedinIn } from "react-icons/fa";
 import { FiCalendar } from "react-icons/fi";
 import { Reveal } from "../Misc/Reveal.component";
 import { useT } from "../../lib/useLocale";
+import { track } from "../../lib/analytics";
 
 const SOCIALS = [
   {
@@ -59,6 +60,7 @@ const Contact = () => {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${EMAIL}`}
+              onClick={() => track("contact_email_click")}
               className="group inline-flex items-center gap-3 px-7 py-3.5 bg-emerald-400 text-zinc-950 rounded-md font-mono font-semibold tracking-wide text-sm hover:bg-emerald-300 transition-all shadow-[0_0_18px_rgba(52,211,153,0.20)]"
             >
               <span>{c.ctaEmail}</span>
@@ -70,6 +72,7 @@ const Contact = () => {
               href={c.ctaCalUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track("contact_cal_click")}
               className="group inline-flex items-center gap-2 px-5 py-3.5 border border-zinc-700 text-zinc-300 rounded-md font-mono text-sm hover:border-emerald-500/50 hover:text-emerald-300 transition-colors"
             >
               <FiCalendar size={14} className="text-emerald-400" />
@@ -87,6 +90,7 @@ const Contact = () => {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track("social_click", { network: s.label })}
                 className="group inline-flex items-center gap-2 px-4 py-2.5 text-zinc-400 border border-zinc-800 rounded-md font-mono text-sm hover:text-emerald-300 hover:border-emerald-500/50 transition-colors"
               >
                 <s.Icon size={16} />
