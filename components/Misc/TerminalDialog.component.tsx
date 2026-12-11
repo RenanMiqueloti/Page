@@ -62,7 +62,7 @@ export const TerminalDialog = () => {
   useEffect(() => {
     if (hintLogged) return;
     hintLogged = true;
-    console.info(`%c${td.consoleHint}`, "color:#4F46E5;font-weight:600;font-size:12px");
+    console.info(`%c${td.consoleHint}`, "color:#FF832B;font-weight:600;font-size:12px");
   }, [td.consoleHint]);
 
   return (

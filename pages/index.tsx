@@ -1,16 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { NextSeo } from "next-seo";
-import {
-  About,
-  Contact,
-  Experience,
-  Footer,
-  Header,
-  Projects,
-  Services,
-  Skills,
-} from "../components";
+import { Contact, Experience, Header, Hero, Projects, Stack, Summary } from "../components";
 import { TerminalDialog } from "../components/Misc/TerminalDialog.component";
 import { track } from "../lib/analytics";
 import { SECTION_IDS } from "../lib/profile";
@@ -88,16 +79,20 @@ const Home: NextPage = () => {
         />
       </Head>
 
-      <Header active={active} />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <About />
-        <Services />
-        <Projects />
-        <Experience />
-        <Skills />
+      <div className="site">
+        <div aria-hidden="true" className="k-prog sticky top-0 z-[2] h-0.5" style={{ background: "var(--k-acc)" }} />
+        <div className="k-wrap">
+          <Header active={active} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            <Hero />
+            <Summary />
+            <Projects />
+            <Experience />
+            <Stack />
+          </main>
+        </div>
         <Contact />
-      </main>
-      <Footer />
+      </div>
       <TerminalDialog />
     </>
   );

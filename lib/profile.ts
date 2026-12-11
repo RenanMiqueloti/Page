@@ -3,40 +3,21 @@
 // fica em lib/i18n/{pt,en}.ts, indexado pelos mesmos ids — o type-checker
 // garante que todo id aqui tenha cópia nos dois idiomas.
 
-export type SectionId =
-  | "about"
-  | "services"
-  | "projects"
-  | "experience"
-  | "skills"
-  | "contact";
+export type SectionId = "about" | "projects" | "experience" | "skills" | "contact";
 
-export const SECTION_IDS: SectionId[] = [
-  "about",
-  "services",
-  "projects",
-  "experience",
-  "skills",
-  "contact",
-];
-
-// ─── Serviços ────────────────────────────────────────────────────────
-export type ServiceId = "agents" | "rag" | "observability";
-export const SERVICE_IDS: ServiceId[] = ["agents", "rag", "observability"];
+export const SECTION_IDS: SectionId[] = ["about", "projects", "experience", "skills", "contact"];
 
 // ─── Projetos ────────────────────────────────────────────────────────
 export type ProjectId =
   | "mafia"
-  | "calc-tutor"
   | "rag-chatbot"
+  | "anomaly-detection"
   | "semantic-search"
   | "agents-ai"
-  | "mcp-tools-server"
-  | "anomaly-detection";
+  | "mcp-tools-server";
 
 export type ProjectMeta = {
   id: ProjectId;
-  featured?: boolean;
   /**
    * demo = app no ar (Hugging Face Spaces); code = repositório público;
    * soon = pronto localmente, ainda sem publicar (card sem link).
@@ -45,24 +26,14 @@ export type ProjectMeta = {
   /** Obrigatório para demo/code; ausente em "soon". */
   url?: string;
   tags: string[];
-  /** Ferramentas expostas (mostradas como código no card), quando fizer sentido. */
-  tools?: string[];
-  /** Provedores de LLM suportados (chips no card). */
-  providers?: string[];
 };
 
 export const PROJECTS: ProjectMeta[] = [
   {
     id: "mafia",
-    featured: true,
     kind: "demo",
     url: "https://renanmiq-langgraph-lobisomem.hf.space",
     tags: ["LangGraph", "Multi-agent", "Groq", "Gradio"],
-  },
-  {
-    id: "calc-tutor",
-    kind: "soon",
-    tags: ["LangGraph", "Multi-agent A2A", "MCP", "FastAPI", "Langfuse"],
   },
   {
     id: "rag-chatbot",
@@ -71,11 +42,11 @@ export const PROJECTS: ProjectMeta[] = [
     tags: ["LangGraph", "Qdrant", "Hybrid + Rerank", "FastAPI"],
   },
   {
-    id: "agents-ai",
-    kind: "code",
-    url: "https://github.com/RenanMiqueloti/agents-AI",
-    tags: ["LangGraph", "MCP", "LangChain"],
-    providers: ["Ollama", "Claude", "OpenAI"],
+    // Repo ainda privado no GitHub: volta a "code" com a url
+    // https://github.com/RenanMiqueloti/industrial-anomaly-detection quando abrir.
+    id: "anomaly-detection",
+    kind: "soon",
+    tags: ["IsolationForest", "PyTorch", "SHAP", "Streamlit"],
   },
   {
     id: "semantic-search",
@@ -83,55 +54,58 @@ export const PROJECTS: ProjectMeta[] = [
     tags: ["multilingual-e5", "BM25", "RRF", "Evals", "Gradio"],
   },
   {
+    id: "agents-ai",
+    kind: "code",
+    url: "https://github.com/RenanMiqueloti/agents-AI",
+    tags: ["LangGraph", "MCP", "LangChain"],
+  },
+  {
     id: "mcp-tools-server",
     kind: "code",
     url: "https://github.com/RenanMiqueloti/mcp-tools-server",
     tags: ["Python", "MCP", "Claude", "LangGraph"],
-    tools: ["datetime", "calculate", "text_stats", "json_extract", "search_knowledge", "http_get"],
-  },
-  {
-    id: "anomaly-detection",
-    // Repo ainda privado no GitHub: volta a "code" com a url
-    // https://github.com/RenanMiqueloti/industrial-anomaly-detection quando abrir.
-    kind: "soon",
-    tags: ["IsolationForest", "PyTorch", "SHAP", "Streamlit"],
   },
 ];
 
-// ─── Experiência (renderizada como um trace) ─────────────────────────
-export type ExperienceId =
-  | "miqueloti"
-  | "cruzeiro"
-  | "tamy"
-  | "weg"
-  | "weg-ds"
-  | "birmind"
-  | "melhor-escola"
-  | "degree";
+export const MCP_TOOLS = [
+  "datetime",
+  "calculate",
+  "text_stats",
+  "json_extract",
+  "search_knowledge",
+  "http_get",
+];
+
+export const PROVIDERS = ["Ollama", "Claude", "OpenAI"];
+
+export const projectById = (id: ProjectId) => PROJECTS.find((p) => p.id === id) as ProjectMeta;
+
+// ─── Experiência ─────────────────────────────────────────────────────
+// Um emprego por vez. `tone` define a cor da barra no gráfico.
+export type ExperienceId = "cruzeiro" | "tamy" | "weg-ds" | "birmind" | "melhor-escola" | "degree";
 
 export type ExperienceMeta = {
   id: ExperienceId;
-  /** group = vínculo (PJ, CLT) que agrupa papéis; role = papel; education = formação */
+  /** group = vínculo que agrupa papéis; role = papel; education = formação */
   kind: "group" | "role" | "education";
   start: number;
   /** null = em andamento */
   end: number | null;
   depth: 0 | 1;
+  tone: "current" | "ai" | "data" | "web" | "education";
 };
 
 export const EXPERIENCE: ExperienceMeta[] = [
-  { id: "miqueloti", kind: "group", start: 2025, end: null, depth: 0 },
-  { id: "cruzeiro", kind: "role", start: 2026, end: null, depth: 1 },
-  { id: "tamy", kind: "role", start: 2025, end: 2026, depth: 1 },
-  { id: "weg", kind: "group", start: 2022, end: 2025, depth: 0 },
-  { id: "weg-ds", kind: "role", start: 2023, end: 2025, depth: 1 },
-  { id: "birmind", kind: "role", start: 2022, end: 2023, depth: 1 },
-  { id: "melhor-escola", kind: "role", start: 2018, end: 2019, depth: 0 },
-  { id: "degree", kind: "education", start: 2019, end: 2023, depth: 0 },
+  { id: "cruzeiro", kind: "role", start: 2026, end: null, depth: 0, tone: "current" },
+  { id: "tamy", kind: "role", start: 2025, end: 2026, depth: 0, tone: "ai" },
+  { id: "weg-ds", kind: "role", start: 2023, end: 2025, depth: 0, tone: "data" },
+  { id: "birmind", kind: "role", start: 2022, end: 2023, depth: 0, tone: "data" },
+  { id: "melhor-escola", kind: "role", start: 2019, end: 2020, depth: 0, tone: "web" },
+  { id: "degree", kind: "education", start: 2019, end: 2023, depth: 0, tone: "education" },
 ];
 
-/** Eixo do trace, em anos. */
-export const TIMELINE = { from: 2018, to: 2027 };
+/** Eixo do gráfico, em anos. */
+export const TIMELINE = { from: 2019, to: 2027 };
 
 // ─── Stack ───────────────────────────────────────────────────────────
 export type StackId = "agents" | "llm" | "rag" | "ml" | "ops" | "infra";
@@ -140,25 +114,48 @@ export type StackId = "agents" | "llm" | "rag" | "ml" | "ops" | "infra";
 export const STACK: { id: StackId; items: string[] }[] = [
   {
     id: "agents",
-    items: ["LangGraph", "LangChain", "MCP", "Tool-use", "Multi-agent", "Memory", "Guardrails"],
+    items: ["LangGraph", "MCP", "LangChain", "Tool-use", "Multi-agent", "HITL", "Memory", "Guardrails"],
   },
   {
     id: "llm",
-    items: ["Anthropic Claude", "OpenAI GPT", "Prompt Engineering", "Embeddings", "Hugging Face"],
+    items: [
+      "Anthropic Claude",
+      "OpenAI GPT",
+      "Gemini",
+      "Groq",
+      "Ollama",
+      "Prompt engineering",
+      "Embeddings",
+      "Hugging Face",
+    ],
   },
-  { id: "rag", items: ["RAG", "Hybrid Search", "Re-ranking", "Qdrant", "pgvector"] },
-  { id: "ml", items: ["PyTorch", "scikit-learn", "pandas", "Computer Vision"] },
-  { id: "ops", items: ["LangSmith", "Langfuse", "Evals", "Tracing", "Docker", "CI/CD"] },
+  {
+    id: "rag",
+    items: ["RAG", "Hybrid search", "Re-ranking", "Qdrant", "pgvector", "BM25", "multilingual-e5"],
+  },
+  { id: "ml", items: ["PyTorch", "scikit-learn", "pandas", "SHAP", "Computer Vision", "Looker"] },
+  {
+    id: "ops",
+    items: ["LangSmith", "Langfuse", "Evals", "Tracing", "Prometheus", "Docker", "CI/CD"],
+  },
   {
     id: "infra",
-    items: ["Python", "FastAPI", "Pydantic", "AWS", "Postgres", "Redis", "TypeScript"],
+    items: [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Postgres",
+      "Redis",
+      "AWS",
+      "TypeScript",
+      "Next.js",
+      "Vercel",
+      "PostHog",
+      "Gradio",
+      "Streamlit",
+      "Git",
+      "WSL",
+      "Claude Code",
+    ],
   },
 ];
-
-/** "2026-10-30" → 2026.83 (posição do "agora" no eixo do trace). */
-export const yearFraction = (isoDate: string): number => {
-  const d = isoDate ? new Date(`${isoDate}T12:00:00Z`) : new Date();
-  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
-  const end = Date.UTC(d.getUTCFullYear() + 1, 0, 1);
-  return d.getUTCFullYear() + (d.getTime() - start) / (end - start);
-};

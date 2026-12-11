@@ -33,7 +33,7 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "var(--font-geist-sans)",
+          "var(--font-plex-sans)",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -42,7 +42,7 @@ module.exports = {
           "sans-serif",
         ],
         mono: [
-          "var(--font-geist-mono)",
+          "var(--font-plex-mono)",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

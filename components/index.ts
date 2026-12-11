@@ -1,9 +1,7 @@
 // components/index.ts (barrel)
-export { default as Header } from "./Navigation/Header.nav";
-export { default as About } from "./Sections/About.section";
-export { default as Services } from "./Sections/Services.section";
-export { default as Projects } from "./Sections/Projects.section";
-export { default as Experience } from "./Sections/Experience.section";
-export { default as Skills } from "./Sections/Skills.section";
-export { default as Contact } from "./Sections/Contact.section";
-export { default as Footer } from "./Navigation/Footer.nav";
+export { default as Header } from "./Site/Header";
+export { default as Hero, Summary } from "./Site/Hero";
+export { default as Projects } from "./Site/Projects";
+export { default as Experience } from "./Site/Experience";
+export { default as Stack } from "./Site/Stack";
+export { default as Contact } from "./Site/Contact";

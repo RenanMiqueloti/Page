@@ -2,73 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Tokens (tema claro "bento") ─────────────────────────────────────
-   Canais RGB (sem vírgula) para o Tailwind compor com /<alpha>.
-   Contraste (AA): fg 18.9:1 · fg-2 7.6:1 · fg-3 ≥ 4.9:1 em qualquer fundo
-   do tema · accent 6.3:1 no card · branco sobre accent 6.3:1. */
+/* ─── Tokens do terminal (Tailwind) ──────────────────────────────────
+   Canais RGB para o Tailwind compor com /<alpha>. Usados só pelo terminal
+   easter egg e pela página 404; o site usa os tokens Carbon logo abaixo. */
 :root {
-  --bg: 246 247 249; /* #F6F7F9 página */
-  --surface: 255 255 255; /* cards */
-  --surface-2: 241 243 246; /* #F1F3F6 preenchimentos sutis */
-  --line: 230 232 236; /* #E6E8EC */
-  --line-strong: 213 217 224; /* #D5D9E0 */
-  --fg: 15 17 21; /* #0F1115 */
-  --fg-2: 75 85 99; /* #4B5563 */
-  --fg-3: 99 106 119; /* #636A77 */
-  --accent: 79 70 229; /* #4F46E5 índigo */
-  --accent-strong: 67 56 202; /* #4338CA */
-  --accent-soft: 238 242 255; /* #EEF2FF */
-  --accent-ink: 255 255 255;
-  --success: 21 128 61; /* #15803D texto */
-  --success-dot: 22 163 74; /* #16A34A ponto */
-  --warn: 180 83 9;
-  --danger: 220 38 38;
-
+  --bg: 22 22 22;
+  --surface: 38 38 38;
+  --surface-2: 57 57 57;
+  --line: 57 57 57;
+  --line-strong: 111 111 111;
+  --fg: 244 244 244;
+  --fg-2: 198 198 198;
+  --fg-3: 168 168 168;
+  --accent: 255 131 43;
+  --accent-strong: 255 160 92;
+  --accent-soft: 57 57 57;
+  --accent-ink: 22 22 22;
+  --success: 66 190 101;
+  --success-dot: 66 190 101;
+  --warn: 241 194 27;
+  --danger: 250 77 86;
   --header-h: 4rem;
-  --radius-card: 20px;
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.04), 0 18px 40px -16px rgb(16 24 40 / 0.18);
-  color-scheme: light;
 }
 
-/* Terminal (easter egg): mantém o visual escuro antigo só dentro do dialog. */
+/* Terminal: sempre escuro, mesmo no tema claro. */
 .theme-dark {
-  --bg: 10 10 11;
-  --surface: 17 17 19;
-  --surface-2: 24 24 27;
-  --line: 38 38 43;
-  --line-strong: 52 52 59;
-  --fg: 244 244 245;
-  --fg-2: 180 180 188;
-  --fg-3: 142 142 152;
-  --accent: 52 211 153;
-  --accent-strong: 110 231 183;
-  --accent-ink: 2 44 30;
-  --warn: 251 191 36;
-  --danger: 248 113 113;
+  --bg: 22 22 22;
+  --surface: 38 38 38;
+  --surface-2: 57 57 57;
+  --line: 57 57 57;
+  --line-strong: 82 82 82;
+  --fg: 244 244 244;
+  --fg-2: 198 198 198;
+  --fg-3: 168 168 168;
+  --accent: 255 131 43;
+  --accent-strong: 255 160 92;
+  --accent-ink: 22 22 22;
+  --warn: 241 194 27;
+  --danger: 250 77 86;
   color-scheme: dark;
+}
+
+/* ─── Tokens Carbon (g100 escuro por padrão, white no claro) ─────────── */
+html {
+  --k-bg: #161616;
+  --k-layer: #262626;
+  --k-layer2: #393939;
+  --k-hover: #333333;
+  --k-bsub: #393939;
+  --k-bstr: #6f6f6f;
+  --k-tx: #f4f4f4;
+  --k-tx2: #c6c6c6;
+  --k-tx3: #a8a8a8;
+  --k-acc: #ff832b;
+  --k-onacc: #161616;
+  --k-sel: #f4f4f4;
+  --k-onsel: #161616;
+  --k-dados: #525252;
+  --k-ai2: #8a3800;
+  --k-ep: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --k-ee: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --k-en: cubic-bezier(0, 0, 0.3, 1);
+  color-scheme: dark;
+  background: var(--k-bg);
+}
+
+html[data-theme="light"] {
+  --k-bg: #ffffff;
+  --k-layer: #f4f4f4;
+  --k-layer2: #ffffff;
+  --k-hover: #e8e8e8;
+  --k-bsub: #e0e0e0;
+  --k-bstr: #8d8d8d;
+  --k-tx: #161616;
+  --k-tx2: #525252;
+  --k-tx3: #6f6f6f;
+  --k-acc: #ba4e00;
+  --k-onacc: #ffffff;
+  --k-sel: #161616;
+  --k-onsel: #ffffff;
+  --k-dados: #c6c6c6;
+  --k-ai2: #ffb784;
+  color-scheme: light;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-bg text-fg antialiased;
-    text-rendering: optimizeLegibility;
+    margin: 0;
+    background: var(--k-bg);
+    color: var(--k-tx);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.24s var(--k-ep), color 0.24s var(--k-ep);
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.18);
+    background: var(--k-acc);
+    color: var(--k-onacc);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 3px;
-    border-radius: 8px;
+    outline: 2px solid var(--k-acc);
+    outline-offset: 2px;
   }
 
   h1,
@@ -78,116 +118,636 @@
   }
 
   kbd {
-    @apply inline-flex min-w-[1.5em] items-center justify-center rounded-md border border-line-strong bg-surface px-1.5 font-mono text-[0.85em] leading-[1.6] text-fg-2;
-    box-shadow: 0 1px 0 rgb(var(--line-strong));
+    @apply inline-flex min-w-[1.5em] items-center justify-center border px-1.5 font-mono text-[0.85em] leading-[1.6];
+    border-color: var(--k-bstr);
+    color: var(--k-tx2);
   }
 }
 
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
-  }
-
-  /* Card do bento: branco, borda sutil, sombra leve, cantos 20px */
-  .card {
-    @apply relative border border-line bg-surface;
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-  }
-
-  /* Card clicável: sobe 2px e ganha sombra no hover */
-  .card-link {
-    @apply card transition-[transform,box-shadow,border-color] duration-200 ease-out;
-  }
-
-  .card-link:hover {
-    @apply border-line-strong;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lift);
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-[13px] font-medium text-accent;
-  }
-
-  .label {
-    @apply text-[12px] font-medium uppercase tracking-[0.08em] text-fg-3;
-  }
-
-  .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-150;
-  }
-
-  .btn-primary {
-    @apply btn bg-accent text-accent-ink shadow-[0_1px_2px_rgb(79_70_229/0.3),inset_0_1px_0_rgb(255_255_255/0.15)] hover:bg-accent-strong;
-  }
-
-  .btn-secondary {
-    @apply btn border border-line-strong bg-surface text-fg hover:border-fg-3/40 hover:bg-surface-2;
-  }
-
-  .btn-icon {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-fg-2 transition-colors hover:border-line-strong hover:text-fg;
-  }
-
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[12.5px] leading-none text-fg-2;
-  }
-
-  .node {
-    @apply inline-flex items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-[12px] leading-none text-fg shadow-[0_1px_0_rgb(16_24_40/0.04)];
+/* ─── Site ───────────────────────────────────────────────────────── */
+.site {
+  font-family: var(--font-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  min-height: 100vh;
+}
+.site a {
+  color: var(--k-tx);
+}
+.site a:hover {
+  color: var(--k-acc);
+}
+.k-wrap {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .k-wrap {
+    padding: 0 32px;
   }
 }
+.k-cond {
+  font-family: var(--font-plex-condensed), "IBM Plex Sans Condensed", system-ui, sans-serif;
+}
+.k-mono {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+.k-h1 {
+  margin: 16px 0 0;
+  font-weight: 700;
+  font-size: clamp(56px, 7.6vw, 112px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.k-h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .k-h2 {
+    font-size: 64px;
+  }
+}
+.k-head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (min-width: 768px) {
+  .k-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+}
+.k-intro {
+  margin: 0;
+  color: var(--k-tx2);
+  font-size: 15px;
+}
+@media (min-width: 768px) {
+  .k-intro {
+    font-size: 16px;
+  }
+}
+.k-section {
+  padding-top: 64px;
+}
+@media (min-width: 768px) {
+  .k-section {
+    padding-top: 112px;
+  }
+}
+.k-sw {
+  min-height: 40px;
+  min-width: 64px;
+  padding: 0 12px;
+  border: 1px solid var(--k-bstr);
+  background: none;
+  color: var(--k-tx2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.11s var(--k-ep);
+}
+.k-sw + .k-sw {
+  border-left: 0;
+}
+.k-sw[aria-pressed="true"] {
+  background: var(--k-sel);
+  color: var(--k-onsel);
+  border-color: var(--k-sel);
+}
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  text-decoration: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: var(--k-layer2);
+}
+.k-btn.k-primary,
+.site .k-btn.k-primary,
+.site .k-btn.k-primary:hover {
+  background: var(--k-acc);
+  color: var(--k-onacc);
+}
+.k-btn .k-ar {
+  transition: transform 0.24s var(--k-ee);
+}
+.k-btn:hover .k-ar {
+  transform: translate(4px, -4px);
+}
+.k-lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.k-label {
+  margin: 0;
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--k-tx2);
+}
+.k-acc {
+  color: var(--k-acc);
+}
+.k-h3 {
+  margin: 10px 0 0;
+  font-family: var(--font-plex-condensed), "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.k-p {
+  margin: 12px 0 0;
+  color: var(--k-tx2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.k-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.k-tag {
+  padding: 3px 10px;
+  border-radius: 24px;
+  background: var(--k-layer2);
+  font-size: 12px;
+  color: var(--k-tx);
+}
+.k-tile {
+  background: var(--k-layer);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .k-tile {
+    padding: 32px;
+  }
+}
+.k-grow {
+  flex: 1;
+}
+.k-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--k-bsub);
+  border: 1px solid var(--k-bsub);
+}
+.k-fig {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--k-tx3);
+}
+.k-chip {
+  padding: 8px 10px;
+  background: var(--k-layer2);
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--k-tx);
+}
+.k-yr {
+  fill: var(--k-tx3);
+  font: 11px var(--font-plex-mono), "IBM Plex Mono", monospace;
+}
+.k-stat {
+  margin: 0;
+  font-family: var(--font-plex-condensed), "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+}
+.k-ln {
+  display: block;
+  overflow: hidden;
+}
+.k-ln > span {
+  display: block;
+}
+.k-job {
+  cursor: pointer;
+  outline: none;
+}
+.k-job .k-seg {
+  transition: filter 0.11s var(--k-ep);
+}
+.k-job:hover .k-seg,
+.k-job:focus-visible .k-seg {
+  filter: brightness(1.18);
+}
+.k-seg-on {
+  stroke: var(--k-tx);
+  stroke-width: 2;
+}
+.boil {
+  opacity: 0;
+}
+.boil.b1 {
+  opacity: 1;
+}
 
-/* ─── Revelação no scroll ────────────────────────────────────────────
-   CSS puro (scroll-driven animations). Sem JS, sem suporte ou com
-   reduced-motion o conteúdo simplesmente aparece — nunca fica oculto. */
-@keyframes reveal-in {
+/* ─── Animações (desligadas com prefers-reduced-motion) ──────────── */
+@keyframes k-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes k-fade {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-
-  .enter {
-    animation: reveal-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--enter-delay, 0ms);
+@keyframes k-draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }
-
-/* Pulso do status "disponível" */
-@keyframes soft-ping {
+@keyframes k-pass {
   0% {
-    transform: scale(1);
-    opacity: 0.5;
+    left: -6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    left: 104%;
+    opacity: 1;
+  }
+}
+@keyframes k-rej {
+  0% {
+    left: -6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    left: 56%;
+    background: var(--k-tx2);
+    transform: none;
+  }
+  55% {
+    left: 56%;
+    background: var(--k-acc);
+    transform: none;
   }
   80%,
   100% {
-    transform: scale(2.4);
+    left: 56%;
+    background: var(--k-acc);
+    transform: translateY(40px);
     opacity: 0;
+  }
+}
+@keyframes k-hl {
+  0%,
+  8% {
+    background: var(--k-layer2);
+  }
+  14%,
+  40% {
+    background: var(--k-acc);
+  }
+  48%,
+  100% {
+    background: var(--k-layer2);
+  }
+}
+@keyframes k-rkA {
+  0%,
+  30% {
+    transform: none;
+  }
+  45%,
+  85% {
+    transform: translateY(56px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes k-rkB {
+  0%,
+  30% {
+    transform: none;
+  }
+  45%,
+  85% {
+    transform: translateY(-28px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes k-rkC {
+  0%,
+  30% {
+    transform: none;
+  }
+  45%,
+  85% {
+    transform: translateY(28px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes k-rkD {
+  0%,
+  30% {
+    transform: none;
+  }
+  45%,
+  85% {
+    transform: translateY(-56px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes k-type {
+  0%,
+  50% {
+    transform: scaleX(0);
+  }
+  70%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes k-call {
+  0%,
+  2% {
+    background: var(--k-layer2);
+    color: var(--k-tx);
+  }
+  5%,
+  15% {
+    background: var(--k-acc);
+    color: var(--k-onacc);
+  }
+  18%,
+  100% {
+    background: var(--k-layer2);
+    color: var(--k-tx);
+  }
+}
+@keyframes k-cyc {
+  0%,
+  28% {
+    background: var(--k-acc);
+    color: var(--k-onacc);
+  }
+  33%,
+  100% {
+    background: var(--k-layer2);
+    color: var(--k-tx);
+  }
+}
+@keyframes k-fuse {
+  0%,
+  25% {
+    transform: none;
+    opacity: 1;
+  }
+  55%,
+  85% {
+    transform: translateX(var(--dx));
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes k-merge {
+  0%,
+  45% {
+    transform: scaleX(0);
+  }
+  65%,
+  90% {
+    transform: none;
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes k-sig {
+  0% {
+    stroke-dashoffset: 1400;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes k-ping {
+  0%,
+  64% {
+    opacity: 0;
+    r: 4;
+  }
+  70% {
+    opacity: 1;
+    r: 4;
+  }
+  100% {
+    opacity: 0;
+    r: 18;
+  }
+}
+@keyframes k-op {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes k-boil {
+  0% {
+    opacity: 1;
+  }
+  33.34% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes k-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes k-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes k-pl {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes k-rv {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes k-prog {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .status-ping {
-    animation: soft-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  .k-ln > span {
+    animation: k-up 0.7s var(--k-en) both;
+  }
+  .k-ln:nth-child(2) > span {
+    animation-delay: 0.11s;
+  }
+  .k-fd {
+    animation: k-fade 0.7s 0.4s var(--k-en) both;
+  }
+  .k-fd2 {
+    animation: k-fade 0.7s 0.55s var(--k-en) both;
+  }
+  .ring {
+    animation: k-spin 16s linear infinite;
+  }
+  .boil {
+    animation: k-boil 0.42s steps(1, end) infinite;
+  }
+  .boil.b2 {
+    animation-delay: -0.28s;
+  }
+  .boil.b3 {
+    animation-delay: -0.14s;
+  }
+  .k-msg {
+    animation: k-pass 3s linear infinite;
+  }
+  .k-m2 {
+    animation-delay: -1s;
+  }
+  .k-m3 {
+    animation: k-rej 3s var(--k-ep) infinite;
+    animation-delay: -2s;
+  }
+  .k-hl {
+    animation: k-hl 5s var(--k-ep) infinite;
+  }
+  .k-rkA {
+    animation: k-rkA 5s var(--k-ee) infinite;
+  }
+  .k-rkB {
+    animation: k-rkB 5s var(--k-ee) infinite;
+  }
+  .k-rkC {
+    animation: k-rkC 5s var(--k-ee) infinite;
+  }
+  .k-rkD {
+    animation: k-rkD 5s var(--k-ee) infinite;
+  }
+  .k-ty {
+    transform-origin: left;
+    animation: k-type 5s var(--k-ep) infinite;
+  }
+  .k-call {
+    animation: k-call 6s var(--k-ep) infinite;
+  }
+  .k-cyc {
+    animation: k-cyc 3s var(--k-ep) infinite;
+  }
+  .k-fuse {
+    animation: k-fuse 5s var(--k-ee) infinite;
+  }
+  .k-merge {
+    transform-origin: left;
+    animation: k-merge 5s var(--k-ee) infinite;
+  }
+  .k-sig {
+    stroke-dasharray: 1400;
+    animation: k-sig 6s linear infinite;
+  }
+  .k-ping {
+    animation: k-ping 6s var(--k-en) infinite;
+  }
+  .k-pulse {
+    animation: k-pl 1.6s ease-in-out infinite;
+  }
+  .k-bars-on .k-seg {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: k-grow 0.6s var(--k-ee) both;
+  }
+  .k-bars-on .k-jt {
+    animation: k-op 0.4s var(--k-en) both;
+  }
+  .k-bars-off .k-seg,
+  .k-bars-off .k-jt {
+    opacity: 0;
+  }
+  @supports (animation-timeline: view()) {
+    .k-rv {
+      animation: k-rv linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .k-prog {
+      transform-origin: left;
+      animation: k-prog linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
 
-/* Boot do terminal: linhas surgem em sequência (delay inline por linha) */
+/* ─── Terminal ───────────────────────────────────────────────────── */
 @keyframes boot-in {
   from {
     opacity: 0;
@@ -203,7 +763,6 @@
   }
 }
 
-/* ─── Dialog do terminal ─────────────────────────────────────────── */
 dialog.terminal-dialog {
   padding: 0;
   border: 0;
@@ -213,35 +772,21 @@ dialog.terminal-dialog {
 }
 
 dialog.terminal-dialog::backdrop {
-  background: rgb(15 17 21 / 0.55);
+  background: rgb(0 0 0 / 0.6);
   backdrop-filter: blur(4px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.terminal-dialog[open] {
-    animation: reveal-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: k-fade 0.22s var(--k-en);
   }
 }
+
 
 /* ─── Scrollbar ──────────────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--line-strong)) transparent;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--line-strong));
-  border-radius: 999px;
-  border: 3px solid rgb(var(--bg));
+  scrollbar-color: var(--k-bstr) transparent;
 }
 
 @media print {

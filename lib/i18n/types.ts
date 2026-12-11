@@ -1,10 +1,4 @@
-import type {
-  ExperienceId,
-  ProjectId,
-  SectionId,
-  ServiceId,
-  StackId,
-} from "../profile";
+import type { ExperienceId, ProjectId, SectionId, StackId } from "../profile";
 
 export type Locale = "pt" | "en";
 
@@ -65,92 +59,76 @@ export type Messages = {
   a11y: {
     skipToContent: string;
     primaryNav: string;
-    openMenu: string;
-    closeMenu: string;
     switchLocale: string;
     newTab: string;
     home: string;
+    theme: string;
+    dark: string;
+    light: string;
   };
   header: {
     nav: Record<SectionId, string>;
-    cta: string;
-    localeShort: string;
-    altLocaleShort: string;
   };
   hero: {
-    status: string;
-    role: string;
+    place: string;
     lead: string;
-    ctaEmail: string;
     ctaProjects: string;
-    emailSubject: string;
+    ctaContact: string;
     photoAlt: string;
-    location: string;
-    localTime: string;
-    /** Tiles do bento logo abaixo do hero. `big` destaca o valor em tamanho grande. */
-    tiles: { label: string; value: string; detail: string; big?: boolean }[];
   };
-  services: {
-    eyebrow: string;
-    title: string;
-    items: Record<ServiceId, { title: string; body: string; tools: string[] }>;
+  summary: {
+    label: string;
+    items: { label: string; value: string; detail: string }[];
   };
   projects: {
-    eyebrow: string;
     title: string;
     intro: string;
     featured: string;
     kind: { demo: string; code: string; soon: string };
     cta: { demo: string; code: string };
-    /** Rodapé do card "soon" (sem link). */
-    soonNote: string;
     seeAll: string;
     demoNote: string;
-    labels: { providers: string; tools: string };
     items: Record<
       ProjectId,
       {
         title: string;
         description: string;
+        /** Etapas curtas (usadas também pelo terminal). */
         flow: string[];
-        highlight: string;
-        /** Diagrama do card em destaque: entrada do grafo e o laço de rodadas. */
-        diagram?: { input: string; loop: string };
-        /** Pipeline vertical com o detalhe de cada etapa. */
-        stages?: { step: string; detail: string }[];
+        /** Rótulos da figura animada do card, na ordem em que aparecem. */
+        labels: string[];
+        /** Descrição da figura para leitores de tela. */
+        figAlt?: string;
+        /** Números medidos: [valor, rótulo]. */
+        stats?: [string, string][];
       }
     >;
   };
   experience: {
-    eyebrow: string;
     title: string;
     intro: string;
+    introMobile: string;
     now: string;
     present: string;
-    legend: { current: string; past: string; education: string };
-    items: Record<ExperienceId, { title: string; org: string; summary?: string }>;
+    axis: { work: string; education: string };
+    legend: { web: string; data: string; ai: string; current: string };
+    chartAlt: string;
+    items: Record<
+      ExperienceId,
+      { title: string; org: string; years: string; summary?: string }
+    >;
   };
   skills: {
-    eyebrow: string;
     title: string;
     intro: string;
     categories: Record<StackId, string>;
   };
   contact: {
-    eyebrow: string;
     title: string;
     body: string;
-    ctaEmail: string;
-    copy: string;
-    copied: string;
-    copyLabel: string;
-    elsewhere: string;
   };
   footer: {
-    build: string;
-    updated: string;
-    backToTop: string;
-    /** "psst — aperte {key} para abrir o terminal" */
+    /** "aperte {key} para abrir o terminal" */
     secret: string;
     openTerminal: string;
   };
