@@ -286,11 +286,11 @@ const COMMANDS: Record<string, (c: Ctx) => Line[]> = {
   projects: ({ m }) => [
     tool(m, "list_projects()"),
     { t: "agent", text: m.terminal.projectsTitle },
-    ...PROJECTS.map<Line>((p) => ({
-      t: "link",
-      text: `  → ${m.projects.items[p.id].title} · ${m.projects.items[p.id].flow.join(" → ")} · ${m.projects.kind[p.kind].toLowerCase()}`,
-      url: p.url,
-    })),
+    ...PROJECTS.map<Line>((p) => {
+      const text = `  → ${m.projects.items[p.id].title} · ${m.projects.items[p.id].flow.join(" → ")} · ${m.projects.kind[p.kind].toLowerCase()}`;
+      // Projetos "soon" ainda não têm link: viram linha comum.
+      return p.url ? { t: "link", text, url: p.url } : { t: "dim", text };
+    }),
     { t: "link", text: `  → ${m.terminal.allRepos}`, url: PERSON.github },
   ],
 

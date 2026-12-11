@@ -100,8 +100,10 @@ export type Messages = {
     title: string;
     intro: string;
     featured: string;
-    kind: { demo: string; code: string };
+    kind: { demo: string; code: string; soon: string };
     cta: { demo: string; code: string };
+    /** Rodapé do card "soon" (sem link). */
+    soonNote: string;
     seeAll: string;
     demoNote: string;
     labels: { providers: string; tools: string };

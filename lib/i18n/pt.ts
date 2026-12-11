@@ -74,9 +74,10 @@ export const pt: Messages = {
     eyebrow: "Projetos",
     title: "Trabalho selecionado",
     intro:
-      "Repositórios e projetos públicos em retrieval, ML aplicado e sistemas com agents. Os projetos profissionais permanecem confidenciais.",
+      "Agents, retrieval e ML aplicado — cada projeto com evals ou métricas medidas. Os projetos profissionais permanecem confidenciais.",
     featured: "Destaque",
-    kind: { demo: "Demo ao vivo", code: "Código aberto" },
+    kind: { demo: "Demo ao vivo", code: "Código aberto", soon: "Publicação em breve" },
+    soonNote: "Repositório em preparação",
     cta: { demo: "Abrir demo", code: "Ver código" },
     seeAll: "Todos os repositórios no GitHub",
     demoNote:
@@ -90,6 +91,18 @@ export const pt: Messages = {
         flow: ["noite", "discussão", "voto"],
         highlight: "19 detectores anti-alucinação",
         diagram: { input: "um agente LLM por jogador · papel oculto", loop: "↺ nova rodada" },
+      },
+      "calc-tutor": {
+        title: "tutor de Cálculo I",
+        description:
+          "Tutor adaptativo com três modos (diagnóstico, consolidação Bloom e flashcards). LangGraph multi-agente com supervisor e handoff A2A entre subgrafos, checkpoint com interrupt/resume, MCP server com 10 tools, fallback Gemini → OpenAI com retry e Langfuse instrumentando 100% das chamadas LLM. 131 testes, cobertura ≥ 84%.",
+        flow: ["supervisor", "subgrafos", "handoff A2A"],
+        highlight: "131 testes · cobertura ≥ 84%",
+        stages: [
+          { step: "agents", detail: "supervisor + 3 subgrafos" },
+          { step: "MCP", detail: "10 tools · 2 resources" },
+          { step: "obs", detail: "Langfuse + Prometheus" },
+        ],
       },
       "rag-chatbot": {
         title: "rag-chatbot",
@@ -110,12 +123,26 @@ export const pt: Messages = {
         flow: ["MCP server", "LangGraph", "HITL"],
         highlight: "multi-provider",
       },
+      "semantic-search": {
+        title: "semantic-search-arxiv",
+        description:
+          "Busca semântica em PT-BR ou inglês sobre 74 papers seminais de IA, 100% local: embeddings multilingual-e5 + BM25 fundidos por RRF. O cross-encoder foi testado e removido porque o eval mostrou que não ajudava neste corpus.",
+        flow: ["e5 + BM25", "RRF", "top-k"],
+        highlight: "Recall@5 97% · ~12 ms/query",
+      },
       "mcp-tools-server": {
         title: "mcp-tools-server",
         description:
           "MCP server customizado com 6 ferramentas utilitárias expostas via stdio: datetime, calculate, text_stats, json_extract, search_knowledge e http_get. Compatível com Claude Desktop e qualquer cliente MCP.",
         flow: ["cliente MCP", "stdio", "6 tools"],
         highlight: "compatível com Claude Desktop",
+      },
+      "anomaly-detection": {
+        title: "industrial-anomaly-detection",
+        description:
+          "Detecção de falha em rolamentos (dataset IMS/NASA) treinada só com dados saudáveis, sem rótulo de falha. IsolationForest, OC-SVM e AutoEncoder comparados com intervalo de confiança, limiar p99 por rolamento, explicação SHAP e dashboard Streamlit.",
+        flow: ["features", "IsolationForest", "limiar p99"],
+        highlight: "AUC 0.87 · 47 h de antecedência",
       },
     },
   },

@@ -74,9 +74,10 @@ export const en: Messages = {
     eyebrow: "Work",
     title: "Selected work",
     intro:
-      "Public repos and projects in retrieval, applied ML and agent-based systems. Professional projects remain confidential.",
+      "Agents, retrieval and applied ML — every project backed by evals or measured metrics. Professional projects remain confidential.",
     featured: "Featured",
-    kind: { demo: "Live demo", code: "Open source" },
+    kind: { demo: "Live demo", code: "Open source", soon: "Coming soon" },
+    soonNote: "Repository being prepared",
     cta: { demo: "Open demo", code: "View code" },
     seeAll: "All repositories on GitHub",
     demoNote:
@@ -90,6 +91,18 @@ export const en: Messages = {
         flow: ["night", "discussion", "vote"],
         highlight: "19 hallucination detectors",
         diagram: { input: "one LLM agent per player · hidden role", loop: "↺ next round" },
+      },
+      "calc-tutor": {
+        title: "Calculus I tutor",
+        description:
+          "Adaptive tutor with three modes (diagnosis, Bloom consolidation and flashcards). Multi-agent LangGraph with a supervisor and A2A handoff between subgraphs, checkpointing with interrupt/resume, an MCP server with 10 tools, Gemini → OpenAI fallback with retries and Langfuse tracing 100% of LLM calls. 131 tests, ≥ 84% coverage.",
+        flow: ["supervisor", "subgraphs", "A2A handoff"],
+        highlight: "131 tests · ≥ 84% coverage",
+        stages: [
+          { step: "agents", detail: "supervisor + 3 subgraphs" },
+          { step: "MCP", detail: "10 tools · 2 resources" },
+          { step: "obs", detail: "Langfuse + Prometheus" },
+        ],
       },
       "rag-chatbot": {
         title: "rag-chatbot",
@@ -110,12 +123,26 @@ export const en: Messages = {
         flow: ["MCP server", "LangGraph", "HITL"],
         highlight: "multi-provider",
       },
+      "semantic-search": {
+        title: "semantic-search-arxiv",
+        description:
+          "Semantic search in Portuguese or English over 74 seminal AI papers, fully local: multilingual-e5 embeddings + BM25 fused with RRF. A cross-encoder was tested and dropped because the eval showed it didn't help on this corpus.",
+        flow: ["e5 + BM25", "RRF", "top-k"],
+        highlight: "Recall@5 97% · ~12 ms/query",
+      },
       "mcp-tools-server": {
         title: "mcp-tools-server",
         description:
           "Custom MCP server with 6 utility tools exposed via stdio: datetime, calculate, text_stats, json_extract, search_knowledge and http_get. Compatible with Claude Desktop and any MCP client.",
         flow: ["MCP client", "stdio", "6 tools"],
         highlight: "works with Claude Desktop",
+      },
+      "anomaly-detection": {
+        title: "industrial-anomaly-detection",
+        description:
+          "Bearing failure detection (IMS/NASA dataset) trained on healthy data only, with no failure labels. IsolationForest, OC-SVM and an AutoEncoder compared with confidence intervals, a per-bearing p99 threshold, SHAP explanations and a Streamlit dashboard.",
+        flow: ["features", "IsolationForest", "p99 threshold"],
+        highlight: "AUC 0.87 · 47 h lead time",
       },
     },
   },

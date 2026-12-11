@@ -25,14 +25,25 @@ export type ServiceId = "agents" | "rag" | "observability";
 export const SERVICE_IDS: ServiceId[] = ["agents", "rag", "observability"];
 
 // ─── Projetos ────────────────────────────────────────────────────────
-export type ProjectId = "mafia" | "rag-chatbot" | "agents-ai" | "mcp-tools-server";
+export type ProjectId =
+  | "mafia"
+  | "calc-tutor"
+  | "rag-chatbot"
+  | "semantic-search"
+  | "agents-ai"
+  | "mcp-tools-server"
+  | "anomaly-detection";
 
 export type ProjectMeta = {
   id: ProjectId;
   featured?: boolean;
-  /** demo = app no ar (Hugging Face Spaces); code = repositório */
-  kind: "demo" | "code";
-  url: string;
+  /**
+   * demo = app no ar (Hugging Face Spaces); code = repositório público;
+   * soon = pronto localmente, ainda sem publicar (card sem link).
+   */
+  kind: "demo" | "code" | "soon";
+  /** Obrigatório para demo/code; ausente em "soon". */
+  url?: string;
   tags: string[];
   /** Ferramentas expostas (mostradas como código no card), quando fizer sentido. */
   tools?: string[];
@@ -49,6 +60,11 @@ export const PROJECTS: ProjectMeta[] = [
     tags: ["LangGraph", "Multi-agent", "Groq", "Gradio"],
   },
   {
+    id: "calc-tutor",
+    kind: "soon",
+    tags: ["LangGraph", "Multi-agent A2A", "MCP", "FastAPI", "Langfuse"],
+  },
+  {
     id: "rag-chatbot",
     kind: "demo",
     url: "https://renanmiq-rag-chatbot.hf.space",
@@ -62,11 +78,22 @@ export const PROJECTS: ProjectMeta[] = [
     providers: ["Ollama", "Claude", "OpenAI"],
   },
   {
+    id: "semantic-search",
+    kind: "soon",
+    tags: ["multilingual-e5", "BM25", "RRF", "Evals", "Gradio"],
+  },
+  {
     id: "mcp-tools-server",
     kind: "code",
     url: "https://github.com/RenanMiqueloti/mcp-tools-server",
     tags: ["Python", "MCP", "Claude", "LangGraph"],
     tools: ["datetime", "calculate", "text_stats", "json_extract", "search_knowledge", "http_get"],
+  },
+  {
+    id: "anomaly-detection",
+    kind: "code",
+    url: "https://github.com/RenanMiqueloti/industrial-anomaly-detection",
+    tags: ["IsolationForest", "PyTorch", "SHAP", "Streamlit"],
   },
 ];
 

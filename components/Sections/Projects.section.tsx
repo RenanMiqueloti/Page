@@ -3,7 +3,7 @@
 // grafo ou ferramentas) + texto. Todos os projetos visíveis, sem carrossel.
 
 import { track } from "../../lib/analytics";
-import { PROJECTS, type ProjectMeta } from "../../lib/profile";
+import { PROJECTS, type ProjectId, type ProjectMeta } from "../../lib/profile";
 import { PERSON } from "../../lib/site";
 import { useT } from "../../lib/useLocale";
 import { ArrowUpRight, Github } from "../Icons";
@@ -142,9 +142,14 @@ const ProjectCard = ({ project, className = "" }: { project: ProjectMeta; classN
   const p = t.projects;
   const item = p.items[project.id];
   const featured = Boolean(project.featured);
+  // "soon" = ainda sem publicar: card estático, sem link nem hover.
+  const linked = project.kind !== "soon" && Boolean(project.url);
+  const dot = { demo: "bg-success-dot", code: "bg-fg-3", soon: "bg-accent" }[project.kind];
 
   return (
-    <article className={`card-link reveal group flex flex-col gap-6 p-5 sm:p-6 ${className}`}>
+    <article
+      className={`${linked ? "card-link group" : "card"} reveal relative flex flex-col gap-6 p-5 sm:p-6 ${className}`}
+    >
       <Visual project={project} />
 
       <div className="flex flex-1 flex-col px-1">
@@ -152,7 +157,7 @@ const ProjectCard = ({ project, className = "" }: { project: ProjectMeta; classN
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-fg-2">
             <span
               aria-hidden="true"
-              className={`h-1.5 w-1.5 rounded-full ${project.kind === "demo" ? "bg-success-dot" : "bg-fg-3"}`}
+              className={`h-1.5 w-1.5 rounded-full ${dot}`}
             />
             {p.kind[project.kind]}
           </span>
@@ -162,16 +167,20 @@ const ProjectCard = ({ project, className = "" }: { project: ProjectMeta; classN
         <h3
           className={`mt-4 font-semibold tracking-tight text-fg ${featured ? "text-[clamp(1.5rem,2.6vw,1.9rem)]" : "text-[20px]"}`}
         >
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("project_click", { id: project.id, title: item.title, featured })}
-            className="outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
-          >
-            {item.title}
-            <span className="sr-only"> — {p.cta[project.kind]} ({t.a11y.newTab})</span>
-          </a>
+          {linked && project.kind !== "soon" ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("project_click", { id: project.id, title: item.title, featured })}
+              className="outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+            >
+              {item.title}
+              <span className="sr-only"> — {p.cta[project.kind]} ({t.a11y.newTab})</span>
+            </a>
+          ) : (
+            item.title
+          )}
         </h3>
 
         <p className={`mt-2.5 leading-relaxed text-fg-2 ${featured ? "text-[16px]" : "text-[15px]"}`}>
@@ -186,22 +195,29 @@ const ProjectCard = ({ project, className = "" }: { project: ProjectMeta; classN
           ))}
         </ul>
 
-        <div aria-hidden="true" className="mt-auto flex items-center gap-1.5 pt-6 text-[14px] font-medium text-accent">
-          {p.cta[project.kind]}
-          <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </div>
+        {project.kind === "soon" ? (
+          <p className="mt-auto pt-6 text-[14px] font-medium text-fg-3">{p.soonNote}</p>
+        ) : (
+          <div aria-hidden="true" className="mt-auto flex items-center gap-1.5 pt-6 text-[14px] font-medium text-accent">
+            {p.cta[project.kind]}
+            <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </div>
+        )}
       </div>
     </article>
   );
 };
 
-// Larguras do bento (12 colunas no desktop): destaque largo + demo ao lado;
-// depois os dois repositórios meio a meio.
-const SPANS: Record<string, string> = {
+// Larguras do bento (12 colunas no desktop), na ordem de PROJECTS:
+// destaque 7 + tutor 5 · RAG 5 + agents 7 · busca, MCP e ML em terços.
+const SPANS: Record<ProjectId, string> = {
   mafia: "lg:col-span-7",
+  "calc-tutor": "lg:col-span-5",
   "rag-chatbot": "lg:col-span-5",
-  "agents-ai": "lg:col-span-6",
-  "mcp-tools-server": "lg:col-span-6",
+  "agents-ai": "lg:col-span-7",
+  "semantic-search": "lg:col-span-4",
+  "mcp-tools-server": "lg:col-span-4",
+  "anomaly-detection": "lg:col-span-4",
 };
 
 const Projects = () => {
@@ -215,7 +231,7 @@ const Projects = () => {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12">
           {PROJECTS.map((proj) => (
-            <ProjectCard key={proj.id} project={proj} className={SPANS[proj.id] ?? "lg:col-span-6"} />
+            <ProjectCard key={proj.id} project={proj} className={SPANS[proj.id]} />
           ))}
         </div>
 
