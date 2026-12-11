@@ -1,9 +1,13 @@
+// proxy.ts (Next.js 16 — antigo middleware.ts)
+// Primeira visita sem cookie de idioma: navegador em inglês vai para /en.
+// Bots e quem já escolheu um idioma (cookie NEXT_LOCALE) passam direto.
+
 import { NextResponse, type NextRequest } from "next/server";
 
 const BOT_PATTERN =
   /Googlebot|bingbot|DuckDuckBot|Slackbot|Twitterbot|LinkedInBot|WhatsApp|facebookexternalhit/i;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const ua = request.headers.get("user-agent") ?? "";
   if (BOT_PATTERN.test(ua)) return NextResponse.next();
 
@@ -30,7 +34,7 @@ export const config = {
   // locale obrigatório e a regex final nunca casa com "/" nem "/en".
   matcher: [
     {
-      source: "/((?!_next/|api/|favicon.ico|robots.txt|sitemap.xml|.*\\.).*)",
+      source: "/((?!_next/|api/|favicon.ico|icon.svg|robots.txt|sitemap.xml|.*\\.).*)",
       locale: false,
     },
   ],

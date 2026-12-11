@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import { SITE_URL } from "../lib/seo";
+import { BUILD, PERSON } from "../lib/site";
 
 const buildSitemap = (lastmod: string): string => {
   const urls = [
@@ -10,11 +11,6 @@ const buildSitemap = (lastmod: string): string => {
     <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE_URL}/" />
     <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`;
-  const image = `
-    <image:image>
-      <image:loc>${SITE_URL}/og.png</image:loc>
-      <image:title>Renan Miqueloti — AI Engineer</image:title>
-    </image:image>`;
 
   const entries = urls
     .map(
@@ -22,7 +18,11 @@ const buildSitemap = (lastmod: string): string => {
     <loc>${u.loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>${u.priority}</priority>${alternates}${image}
+    <priority>${u.priority}</priority>${alternates}
+    <image:image>
+      <image:loc>${SITE_URL}/og.png</image:loc>
+      <image:title>${PERSON.name} — AI Engineer</image:title>
+    </image:image>
   </url>`,
     )
     .join("\n");
@@ -38,14 +38,11 @@ ${entries}
 const Sitemap = () => null;
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const xml = buildSitemap(lastmod);
+  // lastmod = data do deploy (não "hoje" a cada request).
+  const lastmod = BUILD.date || new Date().toISOString().slice(0, 10);
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
-  res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=86400, stale-while-revalidate=43200",
-  );
-  res.write(xml);
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=43200");
+  res.write(buildSitemap(lastmod));
   res.end();
   return { props: {} };
 };
