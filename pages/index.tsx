@@ -2,29 +2,37 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import { NextSeo } from "next-seo";
 import {
-  Header,
   About,
-  Skills,
-  Projects,
   Contact,
+  Experience,
+  Footer,
+  Header,
+  Projects,
+  Services,
+  Skills,
 } from "../components";
+import { TerminalDialog } from "../components/Misc/TerminalDialog.component";
+import { track } from "../lib/analytics";
+import { SECTION_IDS } from "../lib/profile";
 import {
+  canonicalFor,
   getOgImage,
   getPersonJsonLd,
   getProfilePageJsonLd,
   getWebsiteJsonLd,
   SITE_URL,
 } from "../lib/seo";
+import { PERSON } from "../lib/site";
 import { useLocale } from "../lib/useLocale";
-import { useSectionViews } from "../lib/useSectionViews";
+import { useSectionObserver } from "../lib/useSectionObserver";
 
-const SECTION_IDS = ["about", "skills", "projects", "contact"];
+const onSectionView = (id: string) => track("section_viewed", { section: id });
 
 const Home: NextPage = () => {
   const { t, locale } = useLocale();
-  useSectionViews(SECTION_IDS);
+  const active = useSectionObserver(SECTION_IDS, onSectionView);
   const m = t.meta;
-  const canonical = locale === "en" ? `${SITE_URL}/en` : `${SITE_URL}/`;
+  const canonical = canonicalFor(locale);
   const ogImage = getOgImage(locale);
 
   return (
@@ -37,83 +45,60 @@ const Home: NextPage = () => {
           type: "profile",
           locale: m.ogLocale,
           url: canonical,
-          siteName: "Renan Miqueloti",
-          title: m.fullTitle,
+          siteName: PERSON.name,
+          title: m.title,
           description: m.description,
           profile: {
-            firstName: "Renan",
-            lastName: "Miqueloti",
-            username: "renanmiqueloti",
+            firstName: PERSON.firstName,
+            lastName: PERSON.lastName,
+            username: PERSON.handle,
           },
           images: [ogImage],
         }}
+        twitter={{ cardType: "summary_large_image" }}
         languageAlternates={[
           { hrefLang: "pt-BR", href: `${SITE_URL}/` },
           { hrefLang: "en", href: `${SITE_URL}/en` },
           { hrefLang: "x-default", href: `${SITE_URL}/` },
         ]}
         additionalMetaTags={[
-          {
-            name: "twitter:card",
-            content: "summary_large_image",
-          },
-          {
-            name: "twitter:title",
-            content: m.fullTitle,
-          },
-          {
-            name: "twitter:description",
-            content: m.description,
-          },
-          {
-            name: "twitter:image",
-            content: ogImage.url,
-          },
-          {
-            name: "twitter:image:alt",
-            content: ogImage.alt,
-          },
+          { name: "twitter:title", content: m.title },
+          { name: "twitter:description", content: m.description },
+          { name: "twitter:image", content: ogImage.url },
+          { name: "twitter:image:alt", content: ogImage.alt },
+          { name: "author", content: PERSON.name },
+        ]}
+        additionalLinkTags={[
+          { rel: "me", href: PERSON.github },
+          { rel: "me", href: PERSON.linkedin },
         ]}
       />
       <Head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getWebsiteJsonLd()),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getWebsiteJsonLd()) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getPersonJsonLd(locale)),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonJsonLd(locale)) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getProfilePageJsonLd(locale)),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getProfilePageJsonLd(locale)) }}
         />
       </Head>
-      <Header />
-      <main className="bg-zinc-950 text-zinc-100 min-h-screen">
+
+      <Header active={active} />
+      <main id="main" tabIndex={-1} className="outline-none">
         <About />
-        <Skills />
+        <Services />
         <Projects />
+        <Experience />
+        <Skills />
         <Contact />
       </main>
-      <footer className="bg-zinc-950 border-t border-zinc-900 py-8">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-zinc-600">
-          <span>© {new Date().getFullYear()} · {t.footer.copyright}</span>
-          <a
-            href="mailto:renanmiqueloti@gmail.com"
-            className="text-zinc-500 hover:text-emerald-300 transition-colors"
-          >
-            {t.footer.cta}
-          </a>
-          <span>{t.footer.version}</span>
-        </div>
-      </footer>
+      <Footer />
+      <TerminalDialog />
     </>
   );
 };

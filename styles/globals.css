@@ -2,50 +2,250 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+/* ─── Tokens (tema claro "bento") ─────────────────────────────────────
+   Canais RGB (sem vírgula) para o Tailwind compor com /<alpha>.
+   Contraste (AA): fg 18.9:1 · fg-2 7.6:1 · fg-3 ≥ 4.9:1 em qualquer fundo
+   do tema · accent 6.3:1 no card · branco sobre accent 6.3:1. */
+:root {
+  --bg: 246 247 249; /* #F6F7F9 página */
+  --surface: 255 255 255; /* cards */
+  --surface-2: 241 243 246; /* #F1F3F6 preenchimentos sutis */
+  --line: 230 232 236; /* #E6E8EC */
+  --line-strong: 213 217 224; /* #D5D9E0 */
+  --fg: 15 17 21; /* #0F1115 */
+  --fg-2: 75 85 99; /* #4B5563 */
+  --fg-3: 99 106 119; /* #636A77 */
+  --accent: 79 70 229; /* #4F46E5 índigo */
+  --accent-strong: 67 56 202; /* #4338CA */
+  --accent-soft: 238 242 255; /* #EEF2FF */
+  --accent-ink: 255 255 255;
+  --success: 21 128 61; /* #15803D texto */
+  --success-dot: 22 163 74; /* #16A34A ponto */
+  --warn: 180 83 9;
+  --danger: 220 38 38;
+
+  --header-h: 4rem;
+  --radius-card: 20px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.04), 0 18px 40px -16px rgb(16 24 40 / 0.18);
+  color-scheme: light;
 }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Terminal (easter egg): mantém o visual escuro antigo só dentro do dialog. */
+.theme-dark {
+  --bg: 10 10 11;
+  --surface: 17 17 19;
+  --surface-2: 24 24 27;
+  --line: 38 38 43;
+  --line-strong: 52 52 59;
+  --fg: 244 244 245;
+  --fg-2: 180 180 188;
+  --fg-3: 142 142 152;
+  --accent: 52 211 153;
+  --accent-strong: 110 231 183;
+  --accent-ink: 2 44 30;
+  --warn: 251 191 36;
+  --danger: 248 113 113;
+  color-scheme: dark;
 }
 
 @layer base {
-  body {
-    background: #0a0a0a;
-    color: #e4e4e7;
-  }
-  
   html {
-    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  kbd {
+    @apply inline-flex min-w-[1.5em] items-center justify-center rounded-md border border-line-strong bg-surface px-1.5 font-mono text-[0.85em] leading-[1.6] text-fg-2;
+    box-shadow: 0 1px 0 rgb(var(--line-strong));
   }
 }
 
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Card do bento: branco, borda sutil, sombra leve, cantos 20px */
+  .card {
+    @apply relative border border-line bg-surface;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Card clicável: sobe 2px e ganha sombra no hover */
+  .card-link {
+    @apply card transition-[transform,box-shadow,border-color] duration-200 ease-out;
+  }
+
+  .card-link:hover {
+    @apply border-line-strong;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-[13px] font-medium text-accent;
+  }
+
+  .label {
+    @apply text-[12px] font-medium uppercase tracking-[0.08em] text-fg-3;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-ink shadow-[0_1px_2px_rgb(79_70_229/0.3),inset_0_1px_0_rgb(255_255_255/0.15)] hover:bg-accent-strong;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line-strong bg-surface text-fg hover:border-fg-3/40 hover:bg-surface-2;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-fg-2 transition-colors hover:border-line-strong hover:text-fg;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[12.5px] leading-none text-fg-2;
+  }
+
+  .node {
+    @apply inline-flex items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-[12px] leading-none text-fg shadow-[0_1px_0_rgb(16_24_40/0.04)];
+  }
+}
+
+/* ─── Revelação no scroll ────────────────────────────────────────────
+   CSS puro (scroll-driven animations). Sem JS, sem suporte ou com
+   reduced-motion o conteúdo simplesmente aparece — nunca fica oculto. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  .enter {
+    animation: reveal-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+/* Pulso do status "disponível" */
+@keyframes soft-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-ping {
+    animation: soft-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Boot do terminal: linhas surgem em sequência (delay inline por linha) */
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boot-line {
+    animation: boot-in 0.18s ease-out both;
+  }
+}
+
+/* ─── Dialog do terminal ─────────────────────────────────────────── */
+dialog.terminal-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(760px, calc(100vw - 2rem));
+  width: 100%;
+}
+
+dialog.terminal-dialog::backdrop {
+  background: rgb(15 17 21 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.terminal-dialog[open] {
+    animation: reveal-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #34d399 #09090b;
+  scrollbar-color: rgb(var(--line-strong)) transparent;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: linear-gradient(to bottom, #09090b, #0f172a 55%, #09090b);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #34d399, #10b981, #047857);
+  background: rgb(var(--line-strong));
   border-radius: 999px;
-  border: 2px solid #09090b;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  border: 3px solid rgb(var(--bg));
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #6ee7b7, #34d399, #059669);
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }

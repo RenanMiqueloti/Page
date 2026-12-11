@@ -1,16 +1,14 @@
 import type { AppProps } from "next/app";
 import "../styles/globals.css";
 
-import { useEffect } from "react";
 import Head from "next/head";
-import Script from "next/script";
 import { useRouter } from "next/router";
+import Script from "next/script";
+import { useEffect } from "react";
+import { initAnalytics, setLocaleProperty, trackPageview } from "../lib/analytics";
+import { FONT_VARIABLES } from "../lib/fonts";
+import { BUILD } from "../lib/site";
 import { LocaleProvider } from "../lib/useLocale";
-import {
-  initAnalytics,
-  setLocaleProperty,
-  trackPageview,
-} from "../lib/analytics";
 
 const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
@@ -46,9 +44,7 @@ function MyApp({ Component, pageProps }: AppProps) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${GA_ID}', {
-                page_path: window.location.pathname,
-              });
+              gtag('config', '${GA_ID}', { page_path: window.location.pathname });
             `}
           </Script>
         </>
@@ -65,9 +61,11 @@ function MyApp({ Component, pageProps }: AppProps) {
         </Script>
       )}
       <Head>
-        <link rel="icon" href="/favicon.ico" />
+        <meta name="build" content={`${BUILD.sha} ${BUILD.date}`.trim()} />
       </Head>
-      <Component {...pageProps} />
+      <div className={`${FONT_VARIABLES} font-sans`}>
+        <Component {...pageProps} />
+      </div>
     </LocaleProvider>
   );
 }
