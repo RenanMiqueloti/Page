@@ -91,8 +91,9 @@ export const PROJECTS: ProjectMeta[] = [
   },
   {
     id: "anomaly-detection",
-    kind: "code",
-    url: "https://github.com/RenanMiqueloti/industrial-anomaly-detection",
+    // Repo ainda privado no GitHub: volta a "code" com a url
+    // https://github.com/RenanMiqueloti/industrial-anomaly-detection quando abrir.
+    kind: "soon",
     tags: ["IsolationForest", "PyTorch", "SHAP", "Streamlit"],
   },
 ];
