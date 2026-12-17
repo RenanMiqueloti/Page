@@ -76,22 +76,18 @@ export const en: Messages = {
       },
       "rag-chatbot": {
         title: "rag-chatbot",
-        description:
-          "RAG pipeline with LangGraph: retrieve, rerank and generate. Hybrid BM25 + semantic search with RRF, cross-encoder re-ranking, FastAPI streaming and LLM-as-judge evals (relevance, faithfulness and completeness).",
+        description: "RAG pipeline with LangGraph: retrieve, rerank and generate. Hybrid BM25 + semantic search with RRF, cross-encoder re-ranking with a confidence threshold, and answers with [N] citations that point to the document and page. In the demo you upload your own .txt, .md or .pdf files and ask. FastAPI streaming API and LLM-as-judge evals.",
         flow: ["retrieve", "rerank", "generate"],
-        labels: ["retrieve · BM25 + semantic", "rerank · cross-encoder", "generate · streaming"],
+        labels: ["BM25", "semantic", "RRF → top 4", "threshold 0.5", "manual.pdf", "page 3", "hybrid search", "cross-encoder", "cited answer"],
+        figAlt: "The question goes through hybrid search, with BM25 and semantic search fused by RRF. The cross-encoder reorders the chunks and sets aside anything below the 0.5 threshold. The answer comes out citing the document and page.",
       },
       "anomaly-detection": {
         title: "industrial-anomaly-detection",
-        description:
-          "Bearing failure detection (IMS/NASA) trained only on healthy data, with no failure labels. IsolationForest, OC-SVM and AutoEncoder compared, a p99 threshold per bearing, SHAP explanations and a Streamlit dashboard.",
-        flow: ["features", "IsolationForest", "p99 threshold"],
-        labels: ["p99 threshold"],
-        figAlt: "Vibration signal crossing the p99 threshold before the failure",
-        stats: [
-          ["0.87", "AUC"],
-          ["47 h", "of lead time"],
-        ],
+        description: "Bearing failure detection (IMS/NASA) trained only on healthy data, with no failure labels. IsolationForest, OC-SVM and AutoEncoder compared, a p99 threshold per bearing, SHAP explanations and a Streamlit dashboard.",
+        flow: ["train", "detect", "explain"],
+        labels: ["p99 threshold", "healthy data only", "alert", "failure", "47 h ahead", "SHAP: weight of each feature"],
+        figAlt: "The model learns from healthy vibration only and sets the p99 threshold. The signal degrades, crosses the threshold and raises the alert 47 hours before the failure. SHAP shows the weight of each feature in the alert.",
+        stats: [["0.87", "AUC"], ["47 h", "of lead time"], ["69%", "recall on degraded data"], ["1%", "false alarms"]],
       },
       "semantic-search": {
         title: "semantic-search-arxiv",
@@ -106,18 +102,18 @@ export const en: Messages = {
       },
       "agents-ai": {
         title: "agents-AI",
-        description:
-          "Runnable AI agents project: a custom MCP server with 4 tools over stdio, LangGraph with human-in-the-loop and model switching between Ollama, Claude and OpenAI.",
-        flow: ["MCP server", "LangGraph", "HITL"],
-        labels: ["tool call", "asks for review", "approved", "multi-provider"],
-        figAlt: "MCP server connected to LangGraph and human review",
+        description: "A panel of 5 AI agents in LangGraph: basic, with memory, with tools, RAG and with human approval. The approval agent pauses the graph, saves its state, waits for your ok and resumes from the exact point. Includes a custom MCP server with 4 tools, 25 LLM-as-judge evals and model switching between Ollama, Claude and OpenAI.",
+        flow: ["pick", "pause", "resume"],
+        labels: ["basic", "memory", "tools", "RAG", "approval (HITL)", "state saved", "waits for your ok", "approved ✓", "answer", "multi-provider"],
+        figAlt: "A panel of 5 agents. The approval agent pauses the graph with interrupt(), saves the state and waits for your ok. Once approved, the graph resumes from the exact point and answers.",
+        stats: [["5", "agents"], ["25", "evals"]],
       },
       "mcp-tools-server": {
         title: "mcp-tools-server",
-        description:
-          "MCP server with 6 utility tools over stdio. Works with Claude Desktop and any MCP client.",
-        flow: ["MCP client", "stdio", "6 tools"],
-        labels: ["MCP client → stdio → tool called"],
+        description: "MCP server with utility tools: date and time zone, safe math without eval, text statistics, JSON extraction and HTTP GET limited to allowed domains. Runs over stdio or Streamable HTTP and works with Claude Desktop and any MCP client.",
+        flow: ["MCP client", "stdio · HTTP", "tool"],
+        labels: ["MCP client", "Claude Desktop", "stdio · HTTP", "not allowed ✗", "http_get only reaches allowed domains"],
+        figAlt: "An MCP client makes three calls to the server: a calculation, a GET to an allowed domain that answers, and a GET to a domain outside the list that is refused.",
       },
     },
   },

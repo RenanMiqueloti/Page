@@ -388,102 +388,6 @@ html[data-theme="light"] {
     stroke-dashoffset: 0;
   }
 }
-@keyframes k-hl {
-  0%,
-  8% {
-    background: var(--k-layer2);
-  }
-  14%,
-  40% {
-    background: var(--k-acc);
-  }
-  48%,
-  100% {
-    background: var(--k-layer2);
-  }
-}
-@keyframes k-rkA {
-  0%,
-  30% {
-    transform: none;
-  }
-  45%,
-  85% {
-    transform: translateY(56px);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes k-rkB {
-  0%,
-  30% {
-    transform: none;
-  }
-  45%,
-  85% {
-    transform: translateY(-28px);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes k-rkC {
-  0%,
-  30% {
-    transform: none;
-  }
-  45%,
-  85% {
-    transform: translateY(28px);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes k-rkD {
-  0%,
-  30% {
-    transform: none;
-  }
-  45%,
-  85% {
-    transform: translateY(-56px);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes k-type {
-  0%,
-  50% {
-    transform: scaleX(0);
-  }
-  70%,
-  92% {
-    transform: none;
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-@keyframes k-call {
-  0%,
-  2% {
-    background: var(--k-layer2);
-    color: var(--k-tx);
-  }
-  5%,
-  15% {
-    background: var(--k-acc);
-    color: var(--k-onacc);
-  }
-  18%,
-  100% {
-    background: var(--k-layer2);
-    color: var(--k-tx);
-  }
-}
 @keyframes k-cyc {
   0%,
   28% {
@@ -523,15 +427,6 @@ html[data-theme="light"] {
   }
   100% {
     transform: scaleX(0);
-  }
-}
-@keyframes k-sig {
-  0% {
-    stroke-dashoffset: 1400;
-  }
-  70%,
-  100% {
-    stroke-dashoffset: 0;
   }
 }
 @keyframes k-ping {
@@ -720,6 +615,148 @@ html[data-theme="light"] {
   99%, 100% { opacity: 0; }
 }
 
+/* Cards menores: ciclo de 10s em três fases (0–33%, 33–66%, 66–100%). */
+@keyframes k-p3-0 {
+  0%, 32.5% { opacity: 1; }
+  33.5%, 99% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes k-p3-1 {
+  0%, 32.5% { opacity: 0; }
+  33.5%, 65.5% { opacity: 1; }
+  66.5%, 100% { opacity: 0; }
+}
+@keyframes k-p3-2 {
+  0%, 65.5% { opacity: 0; }
+  66.5%, 99% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes k-on0 {
+  0% { opacity: 0; }
+  4%, 30% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+@keyframes k-on1 {
+  0%, 33% { opacity: 0; }
+  37%, 63% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes k-on2 {
+  0%, 66% { opacity: 0; }
+  70%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes k-from0 {
+  0% { opacity: 0; }
+  5%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-from1 {
+  0%, 34% { opacity: 0; }
+  39%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-from2 {
+  0%, 67% { opacity: 0; }
+  72%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-draw0 {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  14%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes k-draw1 {
+  0%, 33% { stroke-dashoffset: 1; opacity: 1; }
+  45%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes k-draw2 {
+  0%, 66% { stroke-dashoffset: 1; opacity: 1; }
+  76%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes k-grow0 {
+  0% { transform: scaleX(0); opacity: 1; }
+  12%, 95% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes k-grow1 {
+  0%, 33% { transform: scaleX(0); opacity: 1; }
+  41%, 95% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes k-grow2 {
+  0%, 66% { transform: scaleX(0); opacity: 1; }
+  76%, 95% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes k-blk {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+/* rag: o cross-encoder troca a ordem dos trechos e apaga o que fica abaixo do limiar */
+@keyframes k-rr-up {
+  0%, 44% { transform: none; }
+  52%, 95% { transform: translateY(-28px); }
+  100% { transform: none; }
+}
+@keyframes k-rr-dn {
+  0%, 44% { transform: none; }
+  52%, 95% { transform: translateY(28px); }
+  100% { transform: none; }
+}
+@keyframes k-rr-dim {
+  0%, 52% { opacity: 1; }
+  58%, 95% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+/* anomalia: o sinal se desenha da parte saudável até a falha */
+@keyframes k-an-sig {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  62%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+/* agents: o painel passa por cada agente */
+@keyframes k-ag-scan {
+  0% { opacity: 0; }
+  1%, 5.5% { opacity: 1; }
+  6.5%, 100% { opacity: 0; }
+}
+@keyframes k-an-alert {
+  0%, 45% { opacity: 0; }
+  48%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-an-fail {
+  0%, 57% { opacity: 0; }
+  60%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-an-brk {
+  0%, 60% { opacity: 0; }
+  64%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes k-ag-hitl {
+  0%, 24% { opacity: 0; }
+  27%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+/* mcp: a chamada vai do cliente ao servidor e a resposta volta */
+@keyframes k-mc-go {
+  0% { transform: none; opacity: 0; }
+  2% { opacity: 1; }
+  12% { transform: translateX(80px); opacity: 1; }
+  14%, 100% { transform: translateX(80px); opacity: 0; }
+}
+@keyframes k-mc-back {
+  0%, 16% { transform: none; opacity: 0; }
+  18% { opacity: 1; }
+  28% { transform: translateX(-80px); opacity: 1; }
+  30%, 100% { transform: translateX(-80px); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .k-ln > span {
     animation: k-up 0.7s var(--k-en) both;
@@ -766,27 +803,44 @@ html[data-theme="light"] {
   .k-wf-o2 { animation: k-wf-o2 12s var(--k-ee) infinite; }
   .k-wf-vote { animation: k-wf-vote 12s linear infinite; }
   .k-wf-rev { animation: k-wf-rev 12s linear infinite; }
-  .k-hl {
-    animation: k-hl 5s var(--k-ep) infinite;
-  }
-  .k-rkA {
-    animation: k-rkA 5s var(--k-ee) infinite;
-  }
-  .k-rkB {
-    animation: k-rkB 5s var(--k-ee) infinite;
-  }
-  .k-rkC {
-    animation: k-rkC 5s var(--k-ee) infinite;
-  }
-  .k-rkD {
-    animation: k-rkD 5s var(--k-ee) infinite;
-  }
-  .k-ty {
+  /* Cards menores: ciclo de 10s. */
+  .k-p3-0 { animation: k-p3-0 10s linear infinite; }
+  .k-p3-1 { animation: k-p3-1 10s linear infinite; }
+  .k-p3-2 { animation: k-p3-2 10s linear infinite; }
+  .k-on0 { animation: k-on0 10s linear infinite; }
+  .k-on1 { animation: k-on1 10s linear infinite; }
+  .k-on2 { animation: k-on2 10s linear infinite; }
+  .k-from0 { animation: k-from0 10s linear infinite; }
+  .k-from1 { animation: k-from1 10s linear infinite; }
+  .k-from2 { animation: k-from2 10s linear infinite; }
+  .k-draw0 { animation: k-draw0 10s var(--k-ee) infinite; }
+  .k-draw1 { animation: k-draw1 10s var(--k-ee) infinite; }
+  .k-draw2 { animation: k-draw2 10s var(--k-ee) infinite; }
+  .k-grow0,
+  .k-grow1,
+  .k-grow2 {
+    transform-box: fill-box;
     transform-origin: left;
-    animation: k-type 5s var(--k-ep) infinite;
   }
-  .k-call {
-    animation: k-call 6s var(--k-ep) infinite;
+  .k-grow0 { animation: k-grow0 10s var(--k-ee) infinite; }
+  .k-grow1 { animation: k-grow1 10s var(--k-ee) infinite; }
+  .k-grow2 { animation: k-grow2 10s var(--k-ee) infinite; }
+  .k-blk { animation: k-blk 1s linear infinite; }
+  .k-rr-up { animation: k-rr-up 10s var(--k-ee) infinite; }
+  .k-rr-dn { animation: k-rr-dn 10s var(--k-ee) infinite; }
+  .k-rr-dim { animation: k-rr-dim 10s linear infinite; }
+  .k-an-sig { animation: k-an-sig 10s linear infinite; }
+  .k-ag-scan { animation: k-ag-scan 10s linear infinite; }
+  .k-mc-go { animation: k-mc-go 10s var(--k-ee) infinite; }
+  .k-mc-back { animation: k-mc-back 10s var(--k-ee) infinite; }
+  .k-an-alert { animation: k-an-alert 10s linear infinite; }
+  .k-an-fail { animation: k-an-fail 10s linear infinite; }
+  .k-an-brk { animation: k-an-brk 10s linear infinite; }
+  .k-ag-hitl { animation: k-ag-hitl 10s linear infinite; }
+  /* sem isso, um elemento com atraso aparece parado antes do 1º ciclo */
+  .k-on0, .k-on1, .k-on2, .k-from0, .k-from1, .k-from2, .k-draw0, .k-draw1, .k-draw2,
+  .k-grow0, .k-grow1, .k-grow2, .k-ag-scan, .k-mc-go, .k-mc-back {
+    animation-fill-mode: backwards;
   }
   .k-cyc {
     animation: k-cyc 3s var(--k-ep) infinite;
@@ -797,10 +851,6 @@ html[data-theme="light"] {
   .k-merge {
     transform-origin: left;
     animation: k-merge 5s var(--k-ee) infinite;
-  }
-  .k-sig {
-    stroke-dasharray: 1400;
-    animation: k-sig 6s linear infinite;
   }
   .k-ping {
     animation: k-ping 6s var(--k-en) infinite;

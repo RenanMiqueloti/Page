@@ -56,7 +56,7 @@ export const pt: Messages = {
       "As demos rodam no Hugging Face Spaces (plano gratuito) e podem levar cerca de um minuto para acordar.",
     items: {
       mafia: {
-        title: "Lobisomem multi-agente",
+        title: "Lobisomem multiagente",
         description:
           "Lobisomem multiagente em que cada jogador é um agente LLM com papel oculto, tentando enganar ou desmascarar os outros. Cada agente conhece só os fatos públicos e o próprio segredo, e decide a fala e o voto pelo que pensa em privado. Tudo roda com modelos gratuitos: três modelos do Groq se revezam e a rodada fecha em menos de um minuto.",
         flow: ["noite", "discussão", "voto"],
@@ -76,22 +76,18 @@ export const pt: Messages = {
       },
       "rag-chatbot": {
         title: "rag-chatbot",
-        description:
-          "Pipeline RAG com LangGraph: retrieve, rerank e generate. Busca híbrida BM25 + semântica com RRF, re-ranking com cross-encoder, streaming com FastAPI e evals com LLM-as-judge (relevância, faithfulness e completude).",
+        description: "Pipeline RAG com LangGraph: retrieve, rerank e generate. Busca híbrida BM25 + semântica com RRF, re-ranking com cross-encoder e limiar de confiança, e respostas com citações [N] que levam ao documento e à página. Na demo, você sobe seus .txt, .md ou .pdf e pergunta. API com FastAPI em streaming e evals com LLM-as-judge.",
         flow: ["retrieve", "rerank", "generate"],
-        labels: ["retrieve · BM25 + semântico", "rerank · cross-encoder", "generate · streaming"],
+        labels: ["BM25", "semântico", "RRF → top 4", "limiar 0.5", "manual.pdf", "página 3", "busca híbrida", "cross-encoder", "resposta com fonte"],
+        figAlt: "A pergunta passa pela busca híbrida, com BM25 e busca semântica fundidas por RRF. O cross-encoder reordena os trechos e deixa de lado o que fica abaixo do limiar 0.5. A resposta sai com a citação do documento e da página.",
       },
       "anomaly-detection": {
         title: "industrial-anomaly-detection",
-        description:
-          "Detecção de falha em rolamentos (IMS/NASA) treinada só com dados saudáveis, sem rótulo de falha. IsolationForest, OC-SVM e AutoEncoder comparados, limiar p99 por rolamento, explicação com SHAP e dashboard em Streamlit.",
-        flow: ["features", "IsolationForest", "limiar p99"],
-        labels: ["limiar p99"],
-        figAlt: "Sinal de vibração que passa do limiar p99 antes da falha",
-        stats: [
-          ["0.87", "AUC"],
-          ["47 h", "de antecedência"],
-        ],
+        description: "Detecção de falha em rolamentos (IMS/NASA) treinada só com dados saudáveis, sem rótulo de falha. IsolationForest, OC-SVM e AutoEncoder comparados, limiar p99 por rolamento, explicação com SHAP e dashboard em Streamlit.",
+        flow: ["treino", "detecção", "explicação"],
+        labels: ["limiar p99", "só dados saudáveis", "alerta", "falha", "47 h antes", "SHAP: peso de cada feature"],
+        figAlt: "O modelo aprende só com vibração saudável e fixa o limiar p99. O sinal degrada, cruza o limiar e dispara o alerta 47 horas antes da falha. O SHAP mostra o peso de cada feature no alerta.",
+        stats: [["0.87", "AUC"], ["47 h", "de antecedência"], ["69%", "recall no período degradado"], ["1%", "alarme falso"]],
       },
       "semantic-search": {
         title: "semantic-search-arxiv",
@@ -106,18 +102,18 @@ export const pt: Messages = {
       },
       "agents-ai": {
         title: "agents-AI",
-        description:
-          "Projeto executável de agents de IA: MCP server próprio com 4 ferramentas expostas via stdio, LangGraph com human-in-the-loop e troca de modelo entre Ollama, Claude e OpenAI.",
-        flow: ["MCP server", "LangGraph", "HITL"],
-        labels: ["tool call", "pede revisão", "aprovado", "multi-provider"],
-        figAlt: "MCP server ligado ao LangGraph e à revisão humana",
+        description: "Painel com 5 agentes de IA em LangGraph: básico, com memória, com ferramentas, RAG e com aprovação humana. O agente de aprovação pausa o grafo, guarda o estado, espera o seu ok e retoma do ponto exato. Inclui MCP server próprio com 4 ferramentas, 25 evals com LLM-as-judge e troca de modelo entre Ollama, Claude e OpenAI.",
+        flow: ["escolhe", "pausa", "retoma"],
+        labels: ["básico", "memória", "ferramentas", "RAG", "aprovação (HITL)", "estado salvo", "espera seu ok", "aprovado ✓", "resposta", "multi-provider"],
+        figAlt: "Painel com 5 agentes. O agente de aprovação pausa o grafo com interrupt(), salva o estado e espera o seu ok. Com a aprovação, o grafo retoma do ponto exato e responde.",
+        stats: [["5", "agentes"], ["25", "evals"]],
       },
       "mcp-tools-server": {
         title: "mcp-tools-server",
-        description:
-          "MCP server com 6 ferramentas utilitárias expostas via stdio. Funciona com o Claude Desktop e com qualquer cliente MCP.",
-        flow: ["cliente MCP", "stdio", "6 tools"],
-        labels: ["cliente MCP → stdio → ferramenta chamada"],
+        description: "MCP server com ferramentas utilitárias: data e fuso horário, cálculo seguro sem eval, estatísticas de texto, extração de JSON e GET HTTP só para domínios liberados. Roda por stdio ou Streamable HTTP e funciona com o Claude Desktop e com qualquer cliente MCP.",
+        flow: ["cliente MCP", "stdio · HTTP", "ferramenta"],
+        labels: ["cliente MCP", "Claude Desktop", "stdio · HTTP", "fora da lista ✗", "http_get só acessa domínios liberados"],
+        figAlt: "Um cliente MCP faz três chamadas ao servidor: uma conta, um GET para um domínio liberado, que responde, e um GET para um domínio fora da lista, que é recusado.",
       },
     },
   },

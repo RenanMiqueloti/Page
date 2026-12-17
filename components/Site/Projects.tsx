@@ -106,7 +106,7 @@ const ProjectLink = ({ id, big }: { id: ProjectId; big?: boolean }) => {
 
 const Stats = ({ stats }: { stats?: [string, string][] }) =>
   stats ? (
-    <div className="mt-3 flex gap-8">
+    <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
       {stats.map(([val, label]) => (
         <div key={label}>
           <p className="k-stat">{val}</p>
@@ -390,67 +390,153 @@ const Mafia = () => {
   );
 };
 
+// ─── Figuras dos cards menores ───────────────────────────────────────
+// Todas rodam num ciclo de 10s com três fases (as abas no topo). As
+// classes k-p3-*, k-on*, k-from*, k-draw*, k-grow* ficam em globals.css.
+// O estilo inline é o estado parado (prefers-reduced-motion): tudo visível,
+// na última fase.
+const TAB_W = 112;
+const tabX3 = (i: number) => i * (TAB_W + 12);
+
+const Tabs3 = ({ names, still = 2 }: { names: string[]; still?: number }) => (
+  <g textAnchor="middle" style={{ fontSize: 10.5 }}>
+    {names.map((n, i) => (
+      <g key={n}>
+        <rect x={tabX3(i)} y="0" width={TAB_W} height="22" style={{ fill: v("layer2") }} />
+        <text x={tabX3(i) + TAB_W / 2} y="15" style={{ fill: v("tx3") }}>
+          {n}
+        </text>
+        <g className={`k-p3-${i}`} style={{ opacity: i === still ? 1 : 0 }}>
+          <rect x={tabX3(i)} y="0" width={TAB_W} height="22" style={{ fill: v("acc") }} />
+          <text x={tabX3(i) + TAB_W / 2} y="15" style={{ fill: v("onacc"), fontWeight: 600 }}>
+            {n}
+          </text>
+        </g>
+      </g>
+    ))}
+  </g>
+);
+
+const d = (s: number) => ({ animationDelay: `${s}s` });
+
 // ─── rag-chatbot ─────────────────────────────────────────────────────
-const RagFig = ({ labels }: { labels: string[] }) => {
-  const hl = [false, true, false, true, false, true, true, false];
-  let k = 0;
-  const ranks: [string, string, number, boolean][] = [
-    ["k-rkA", "d3", 0, false],
-    ["k-rkB", "d1", 28, true],
-    ["k-rkC", "d4", 56, false],
-    ["k-rkD", "d2", 84, false],
-  ];
+// retrieve: BM25 e semântico achando trechos, fundidos por RRF.
+// rerank: o cross-encoder reordena e apaga o que fica abaixo de 0.5.
+// generate: a resposta sai com a citação [1] até o documento e a página.
+const RR_ROWS: { id: string; from: number; to: number; score: number }[] = [
+  { id: "d3", from: 0, to: 1, score: 0.78 },
+  { id: "d1", from: 1, to: 0, score: 0.92 },
+  { id: "d4", from: 2, to: 3, score: 0.32 },
+  { id: "d2", from: 3, to: 2, score: 0.61 },
+];
+
+const RagFig = () => {
+  const { t } = useLocale();
+  const it = t.projects.items["rag-chatbot"];
+  const [bm25, sem, rrf, thr, file, page, cap0, cap1, cap2] = it.labels;
+  const lex = [0.9, 0.72, 0.6, 0.45, 0.3];
+  const vec = [0.85, 0.7, 0.52, 0.4, 0.28];
+  const hitLex = [1, 3];
+  const hitVec = [0, 1];
+  const c2 = tabX3(1);
+  const c3 = tabX3(2);
+  const thrX = c2 + 26 + 0.5 * 80;
   return (
-    <div aria-hidden="true" className="k-fig mt-6 grid grid-cols-3 gap-4 md:gap-6">
-      <div>
-        <div className="flex h-[108px] flex-col gap-1.5">
-          {hl.map((on, i) => (
-            <Bar
-              key={i}
-              className={on ? "k-hl" : ""}
-              style={{ background: v("layer2"), animationDelay: on ? `${(k++) * 0.1}s` : undefined }}
-            />
-          ))}
-        </div>
-        <p className="m-0 mt-2.5">{labels[0]}</p>
-      </div>
-      <div>
-        <div className="relative h-[108px]">
-          {ranks.map(([cls, d, top, acc]) => (
-            <div
-              key={d}
-              className={cls}
-              style={{
-                position: "absolute",
-                top,
-                left: 0,
-                right: 0,
-                height: 22,
-                lineHeight: "22px",
-                paddingLeft: 6,
-                background: acc ? v("acc") : v("layer2"),
-                color: acc ? v("onacc") : v("tx2"),
-              }}
-            >
-              {d}
-            </div>
-          ))}
-        </div>
-        <p className="m-0 mt-2.5">{labels[1]}</p>
-      </div>
-      <div>
-        <div className="box-border flex h-[108px] flex-col gap-2.5 pt-1">
-          {["95%", "80%", "55%"].map((w, i) => (
-            <Bar key={w} className="k-ty" style={{ width: w, background: v("tx2"), animationDelay: `${i * 0.2}s` }} />
-          ))}
-        </div>
-        <p className="m-0 mt-2.5">{labels[2]}</p>
-      </div>
-    </div>
+    <svg role="img" aria-label={it.figAlt} viewBox="0 0 360 200" className="k-mono mt-6 block h-auto w-full" style={{ fontSize: 10 }}>
+      <Tabs3 names={it.flow} />
+
+      {/* retrieve */}
+      <g style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        <text x="0" y="40">{bm25}</text>
+        <text x="58" y="40">{sem}</text>
+      </g>
+      {lex.map((w, i) => (
+        <g key={`l${i}`}>
+          <rect x="0" y={48 + i * 14} width={52 * w} height="8" style={{ fill: v("layer2") }} />
+          {hitLex.includes(i) && (
+            <rect className="k-from0" x="0" y={48 + i * 14} width={52 * w} height="8" style={{ fill: v("acc"), ...d(0.3 + i * 0.15) }} />
+          )}
+        </g>
+      ))}
+      {vec.map((w, i) => (
+        <g key={`v${i}`}>
+          <rect x="58" y={48 + i * 14} width={54 * w} height="8" style={{ fill: v("layer2") }} />
+          {hitVec.includes(i) && (
+            <rect className="k-from0" x="58" y={48 + i * 14} width={54 * w} height="8" style={{ fill: v("acc"), ...d(0.5 + i * 0.15) }} />
+          )}
+        </g>
+      ))}
+      <g className="k-from0" style={d(1.4)}>
+        <rect x="0" y="126" width={TAB_W} height="20" style={{ fill: "none", stroke: v("acc") }} />
+        <text x={TAB_W / 2} y="139.5" textAnchor="middle" style={{ fill: v("acc") }}>
+          {rrf}
+        </text>
+      </g>
+
+      {/* rerank */}
+      {RR_ROWS.map((r) => {
+        const dy = (r.to - r.from) * 28;
+        const cls = dy < 0 ? "k-rr-up" : "k-rr-dn";
+        const low = r.score < 0.5;
+        return (
+          <g key={r.id} className={cls} style={{ transform: `translateY(${dy}px)` }}>
+            <g className={low ? "k-rr-dim" : undefined} style={{ opacity: low ? 0.35 : 1 }}>
+              <rect x={c2} y={36 + r.from * 28} width={TAB_W} height="20" style={{ fill: v("layer2") }} />
+              <text x={c2 + 6} y={49.5 + r.from * 28} style={{ fill: v("tx") }}>
+                {r.id}
+              </text>
+              <rect
+                className="k-grow1"
+                x={c2 + 26}
+                y={43 + r.from * 28}
+                width={80 * r.score}
+                height="6"
+                style={{ fill: low ? v("tx3") : v("acc"), ...d(0.1 * r.from) }}
+              />
+            </g>
+          </g>
+        );
+      })}
+
+      <line x1={thrX} y1="32" x2={thrX} y2="150" style={{ stroke: v("acc"), strokeDasharray: "3 3" }} />
+      <text x={thrX + 4} y="160" style={{ fill: v("acc"), fontSize: 9.5 }}>
+        {thr}
+      </text>
+
+      {/* generate */}
+      {[100, 86, 60].map((w, i) => (
+        <rect key={w} className="k-grow2" x={c3} y={40 + i * 14} width={w} height="8" style={{ fill: v("tx2"), ...d(i * 0.3) }} />
+      ))}
+      <g className="k-from2" style={d(1)}>
+        <rect x={c3 + 64} y="66" width="24" height="14" style={{ fill: v("acc") }} />
+        <text x={c3 + 76} y="76.5" textAnchor="middle" style={{ fill: v("onacc"), fontWeight: 600, fontSize: 9.5 }}>
+          [1]
+        </text>
+      </g>
+      <g className="k-from2" style={d(1.4)}>
+        <line x1={c3 + 76} y1="82" x2={c3 + 76} y2="104" style={{ stroke: v("acc"), strokeDasharray: "2 3" }} />
+        <rect x={c3} y="106" width={TAB_W} height="40" style={{ fill: v("layer"), stroke: v("acc") }} />
+        <text x={c3 + 8} y="122" style={{ fill: v("tx") }}>
+          {file}
+        </text>
+        <text x={c3 + 8} y="137" style={{ fill: v("tx2") }}>
+          {page}
+        </text>
+      </g>
+
+      <g textAnchor="middle" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        <text x={TAB_W / 2} y="190">{cap0}</text>
+        <text x={c2 + TAB_W / 2} y="190">{cap1}</text>
+        <text x={c3 + TAB_W / 2} y="190">{cap2}</text>
+      </g>
+    </svg>
   );
 };
 
 // ─── anomaly ─────────────────────────────────────────────────────────
+// treino: só vibração saudável, de onde sai o limiar p99.
+// detecção: o sinal degrada, cruza o limiar e dispara o alerta 47 h antes.
+// explicação: o SHAP mostra o peso de cada feature no alerta.
 const SIGNAL = (() => {
   let s = 7;
   const rnd = () => {
@@ -458,26 +544,96 @@ const SIGNAL = (() => {
     return s / 233280;
   };
   const pts: string[] = [];
-  for (let i = 0; i < 120; i++) {
-    const amp = i < 88 ? 7 : 7 + (i - 88) * 0.9;
-    let y = 78 + (rnd() - 0.5) * 2 * amp;
-    if (i === 110) y = 14;
-    pts.push(`${i * 5},${y.toFixed(1)}`);
+  for (let i = 0; i <= 72; i++) {
+    const x = i * 5;
+    const base = x < 200 ? 116 : Math.max(116 - (x - 200), 50);
+    const amp = x < 200 ? 5 : 7;
+    let y = base + (rnd() - 0.5) * 2 * amp;
+    if (x >= 255) y = Math.min(y, 66);
+    if (x === 350) y = 34;
+    pts.push(`${x},${y.toFixed(1)}`);
   }
   return pts.join(" ");
 })();
 
-const AnomalyFig = ({ label, alt }: { label: string; alt?: string }) => (
-  <svg role="img" aria-label={alt} viewBox="0 0 600 130" className="mt-6 block h-auto w-full">
-    <line x1="0" y1="34" x2="600" y2="34" style={{ stroke: v("acc"), strokeDasharray: "6 4" }} />
-    <text x="4" y="26" className="k-mono" style={{ fill: v("acc"), fontSize: 11 }}>
-      {label}
-    </text>
-    <polyline className="k-sig" points={SIGNAL} style={{ fill: "none", stroke: v("tx2"), strokeWidth: 1.5 }} />
-    <circle className="k-ping" cx="550" cy="14" r="4" style={{ fill: "none", stroke: v("acc"), strokeWidth: 2 }} />
-    <circle cx="550" cy="14" r="3" style={{ fill: v("acc") }} />
-  </svg>
-);
+const AnomalyFig = () => {
+  const { t } = useLocale();
+  const it = t.projects.items["anomaly-detection"];
+  const [p99, healthy, alert, fail, ahead, shap] = it.labels;
+  const feats: [string, number][] = [
+    ["rms", 170],
+    ["kurtosis", 120],
+    ["crest_factor", 64],
+  ];
+  return (
+    <svg role="img" aria-label={it.figAlt} viewBox="0 0 360 236" className="k-mono mt-6 block h-auto w-full" style={{ fontSize: 10 }}>
+      <Tabs3 names={it.flow} />
+
+      {/* treino */}
+      <g className="k-from0">
+        <rect x="0" y="32" width="150" height="108" style={{ fill: v("layer2"), opacity: 0.5 }} />
+        <text x="6" y="132" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+          {healthy}
+        </text>
+      </g>
+      <line className="k-grow0" x1="0" y1="70" x2="360" y2="70" style={{ stroke: v("acc"), strokeDasharray: "6 4", ...d(0.8) }} />
+      <text x="6" y="64" style={{ fill: v("acc") }}>
+        {p99}
+      </text>
+
+      {/* sinal */}
+      <polyline
+        className="k-an-sig"
+        points={SIGNAL}
+        pathLength={1}
+        style={{ fill: "none", stroke: v("tx2"), strokeWidth: 1.4, strokeDasharray: 1 }}
+      />
+
+      {/* detecção */}
+      <g className="k-an-alert">
+        <line x1="250" y1="34" x2="250" y2="146" style={{ stroke: v("acc"), strokeDasharray: "2 3" }} />
+        <circle className="k-ping" cx="250" cy="64" r="4" style={{ fill: "none", stroke: v("acc"), strokeWidth: 2 }} />
+        <circle cx="250" cy="64" r="3" style={{ fill: v("acc") }} />
+        <text x="244" y="44" textAnchor="end" style={{ fill: v("acc") }}>
+          {alert}
+        </text>
+      </g>
+      <g className="k-an-fail">
+        <line x1="352" y1="34" x2="352" y2="146" style={{ stroke: v("tx3") }} />
+        <text x="346" y="44" textAnchor="end" style={{ fill: v("tx2") }}>
+          {fail}
+        </text>
+      </g>
+      <g className="k-an-brk">
+        <path d="M250,150 v6 H352 v-6" style={{ fill: "none", stroke: v("acc") }} />
+        <text x="301" y="170" textAnchor="middle" style={{ fill: v("acc"), fontWeight: 600 }}>
+          {ahead}
+        </text>
+      </g>
+
+      {/* explicação */}
+      {feats.map(([f, w], i) => (
+        <g key={f}>
+          <text x="0" y={192 + i * 14} style={{ fill: v("tx2"), fontSize: 9.5 }}>
+            {f}
+          </text>
+          <rect
+            className="k-grow2"
+            x="88"
+            y={185 + i * 14}
+            width={w}
+            height="8"
+            style={{ fill: i === 0 ? v("acc") : v("tx3"), ...d(i * 0.25) }}
+          />
+        </g>
+      ))}
+      <text className="k-from2" x="360" y="232" textAnchor="end" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        {shap}
+      </text>
+    </svg>
+  );
+};
+
 
 // ─── semantic search ─────────────────────────────────────────────────
 const SearchFig = ({ labels }: { labels: string[] }) => {
@@ -512,74 +668,177 @@ const SearchFig = ({ labels }: { labels: string[] }) => {
 };
 
 // ─── agents-AI ───────────────────────────────────────────────────────
-const AgentsFig = ({ labels, alt }: { labels: string[]; alt?: string }) => (
-  <svg
-    role="img"
-    aria-label={alt}
-    viewBox="0 0 520 100"
-    className="k-mono mt-6 block h-auto w-full overflow-visible"
-    style={{ fontSize: 12 }}
-  >
-    <defs>
-      <marker id="k-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
-        <path d="M0,0 L8,4 L0,8 z" style={{ fill: v("bstr") }} />
-      </marker>
-    </defs>
-    <g style={{ fill: "none", stroke: v("bstr"), strokeWidth: 1.5 }}>
-      <path d="M126,40 L196,40" markerEnd="url(#k-ah)" />
-      <path d="M322,40 L392,40" markerEnd="url(#k-ah)" />
-    </g>
-    <g style={{ stroke: v("bstr") }}>
-      <rect x="2" y="20" width="124" height="40" style={{ fill: v("layer2") }} />
-      <rect x="198" y="20" width="124" height="40" style={{ fill: v("layer2") }} />
-      <rect x="394" y="20" width="124" height="40" style={{ fill: v("layer2"), stroke: v("acc"), strokeDasharray: "4 3" }} />
-    </g>
-    <g textAnchor="middle" style={{ fill: v("tx") }}>
-      <text x="64" y="44">MCP server</text>
-      <text x="260" y="44">LangGraph</text>
-      <text x="456" y="44">HITL</text>
-    </g>
-    <g textAnchor="middle" style={{ fill: v("tx3"), fontSize: 11 }}>
-      <text x="161" y="88">{labels[0]}</text>
-      <text x="357" y="88">{labels[1]}</text>
-    </g>
-    <circle r="5" style={{ fill: v("acc") }} opacity="0">
-      <animateMotion
-        dur="4s"
-        repeatCount="indefinite"
-        path="M128,40 L188,40"
-        keyPoints="0;0;1;1"
-        keyTimes="0;0.05;0.35;1"
-        calcMode="linear"
-      />
-      <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.35;0.38;1" />
-    </circle>
-    <circle r="5" style={{ fill: v("acc") }} opacity="0">
-      <animateMotion
-        dur="4s"
-        repeatCount="indefinite"
-        path="M324,40 L384,40"
-        keyPoints="0;0;1;1"
-        keyTimes="0;0.42;0.72;1"
-        calcMode="linear"
-      />
-      <animate
-        attributeName="opacity"
-        dur="4s"
-        repeatCount="indefinite"
-        values="0;0;1;1;0;0"
-        keyTimes="0;0.41;0.42;0.72;0.75;1"
-      />
-    </circle>
-    <rect x="394" y="20" width="124" height="40" style={{ fill: v("acc") }} opacity="0">
-      <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;0.22;0.22;0" keyTimes="0;0.74;0.78;0.94;1" />
-    </rect>
-    <text x="456" y="80" textAnchor="middle" style={{ fill: v("acc"), fontSize: 11 }} opacity="0">
-      {labels[2]}
-      <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.76;0.8;0.94;1" />
-    </text>
-  </svg>
-);
+// escolhe: o painel passa pelos 5 agentes e para no de aprovação (HITL).
+// pausa: interrupt() para o grafo, o MemorySaver guarda o estado e espera.
+// retoma: com o ok, Command(resume) continua do ponto exato e responde.
+const AgentsFig = () => {
+  const { t } = useLocale();
+  const it = t.projects.items["agents-ai"];
+  const agents = it.labels.slice(0, 5);
+  const [saved, waits, approved, answer] = it.labels.slice(5, 9);
+  const AW = 128;
+  const ay = (i: number) => 32 + i * 26;
+  const node = (x: number, y: number, w: number, label: string, extra?: CSSProperties) => (
+    <>
+      <rect x={x} y={y} width={w} height="22" style={{ fill: v("layer2"), stroke: v("bstr"), ...extra }} />
+      <text x={x + w / 2} y={y + 14.5} textAnchor="middle" style={{ fill: v("tx") }}>
+        {label}
+      </text>
+    </>
+  );
+  return (
+    <svg role="img" aria-label={it.figAlt} viewBox="0 0 360 176" className="k-mono mt-6 block h-auto w-full" style={{ fontSize: 10 }}>
+      <Tabs3 names={it.flow} />
+
+      {/* os 5 agentes */}
+      {agents.map((a, i) => (
+        <g key={a}>
+          <rect x="0" y={ay(i)} width={AW} height="20" style={{ fill: v("layer2") }} />
+          <text x="8" y={ay(i) + 13.5} style={{ fill: v("tx2") }}>
+            {a}
+          </text>
+          {i < 4 && (
+            <rect
+              className="k-ag-scan"
+              x="0"
+              y={ay(i)}
+              width={AW}
+              height="20"
+              style={{ fill: "none", stroke: v("acc"), strokeWidth: 1.5, opacity: 0, ...d(i * 0.6) }}
+            />
+          )}
+        </g>
+      ))}
+      <g className="k-ag-hitl">
+        <rect x="0" y={ay(4)} width={AW} height="20" style={{ fill: v("acc"), fillOpacity: 0.25, stroke: v("acc"), strokeWidth: 1.5 }} />
+        <text x="8" y={ay(4) + 13.5} style={{ fill: v("acc"), fontWeight: 600 }}>
+          {agents[4]}
+        </text>
+        <path d={`M${AW},${ay(4) + 10} H140 V43 H152`} style={{ fill: "none", stroke: v("acc"), strokeDasharray: "2 3" }} />
+      </g>
+
+      {/* grafo */}
+      {node(152, 32, 88, "LangGraph")}
+      <line className="k-draw1" x1="240" y1="43" x2="262" y2="43" pathLength={1} style={{ stroke: v("acc"), strokeDasharray: 1 }} />
+      <g className="k-from1">
+        {node(262, 32, 98, "interrupt()", { stroke: v("acc"), strokeDasharray: "4 3" })}
+      </g>
+      <g className="k-from1" style={d(0.6)}>
+        <line x1="311" y1="54" x2="311" y2="66" style={{ stroke: v("bstr") }} />
+        {node(262, 66, 98, "MemorySaver")}
+        <text x="311" y="100" textAnchor="middle" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+          {saved}
+        </text>
+      </g>
+      <text className="k-on1" x="206" y="80" textAnchor="middle" style={{ fill: v("acc"), opacity: 0, ...d(0.9) }}>
+        <tspan className="k-blk">{waits}</tspan>
+      </text>
+
+      {/* retoma */}
+      <g className="k-from2">
+        <rect x="262" y="112" width="98" height="22" style={{ fill: v("acc") }} />
+        <text x="311" y="126.5" textAnchor="middle" style={{ fill: v("onacc"), fontWeight: 600 }}>
+          {approved}
+        </text>
+      </g>
+      <line className="k-draw2" x1="260" y1="123" x2="242" y2="123" pathLength={1} style={{ stroke: v("acc"), strokeDasharray: 1, ...d(0.6) }} />
+      <text className="k-from2" x="251" y="150" textAnchor="middle" style={{ fill: v("tx3"), fontSize: 9.5, ...d(0.6) }}>
+        Command(resume)
+      </text>
+      <g className="k-from2" style={d(1.1)}>
+        {node(152, 112, 88, answer, { stroke: v("acc") })}
+      </g>
+    </svg>
+  );
+};
+
+// ─── mcp-tools-server ────────────────────────────────────────────────
+// Três chamadas por ciclo: uma conta, um GET liberado e um GET recusado
+// porque o domínio não está na lista.
+const MCP_CALLS: { req: string; tool: number; res: string | null }[] = [
+  { req: 'calculate("2+2*10")', tool: 1, res: "22" },
+  { req: 'http_get("https://wttr.in")', tool: 4, res: "200 OK" },
+  { req: 'http_get("https://exemplo.dev")', tool: 4, res: null },
+];
+
+const McpFig = () => {
+  const { t } = useLocale();
+  const it = t.projects.items["mcp-tools-server"];
+  const [client, host, transport, blocked, allow] = it.labels;
+  const SX = 196;
+  const row = (i: number) => 34 + i * 26;
+  const still = 1;
+  return (
+    <svg role="img" aria-label={it.figAlt} viewBox="0 0 420 200" className="k-mono block h-auto w-full" style={{ fontSize: 10 }}>
+      {/* cliente */}
+      <rect x="0" y="62" width="104" height="46" style={{ fill: v("layer2"), stroke: v("bstr") }} />
+      <text x="52" y="82" textAnchor="middle" style={{ fill: v("tx") }}>
+        {client}
+      </text>
+      <text x="52" y="97" textAnchor="middle" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        {host}
+      </text>
+
+      {/* transporte */}
+      <text x="150" y="70" textAnchor="middle" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        {transport}
+      </text>
+      <line x1="106" y1="80" x2={SX - 4} y2="80" style={{ stroke: v("bstr") }} />
+      <line x1="106" y1="92" x2={SX - 4} y2="92" style={{ stroke: v("bstr"), strokeDasharray: "2 3" }} />
+      {MCP_CALLS.map((c, i) => (
+        <g key={i}>
+          <circle className="k-mc-go" cx="108" cy="80" r="3.5" style={{ fill: v("acc"), opacity: 0, ...d(i * 3.333) }} />
+          <circle
+            className="k-mc-back"
+            cx={SX - 6}
+            cy="92"
+            r="3.5"
+            style={{ fill: c.res ? v("tx") : v("tx3"), opacity: 0, ...d(i * 3.333) }}
+          />
+        </g>
+      ))}
+
+      {/* servidor */}
+      <rect x={SX} y="4" width={420 - SX} height="166" style={{ fill: v("bg"), stroke: v("bsub") }} />
+      <text x={SX + 8} y="22" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        mcp-tools-server
+      </text>
+      {MCP_TOOLS.map((tool, i) => (
+        <g key={tool}>
+          <rect x={SX + 8} y={row(i)} width={420 - SX - 16} height="20" style={{ fill: v("layer2") }} />
+          <text x={SX + 16} y={row(i) + 13.5} style={{ fill: v("tx2") }}>
+            {tool}()
+          </text>
+        </g>
+      ))}
+      {MCP_CALLS.map((c, i) => (
+        <g key={i} className={`k-on${i}`} style={{ opacity: i === still ? 1 : 0 }}>
+          <rect
+            x={SX + 8}
+            y={row(c.tool)}
+            width={420 - SX - 16}
+            height="20"
+            style={{ fill: "none", stroke: c.res ? v("acc") : v("tx3"), strokeWidth: 1.5 }}
+          />
+          <text
+            x="404"
+            y={row(c.tool) + 13.5}
+            textAnchor="end"
+            style={{ fill: c.res ? v("acc") : v("tx3"), fontWeight: 600 }}
+          >
+            {c.res ?? blocked}
+          </text>
+          <text x="0" y="132" style={{ fill: v("tx2") }}>
+            {c.req}
+          </text>
+        </g>
+      ))}
+      <text x={SX + 8} y="186" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        {allow}
+      </text>
+    </svg>
+  );
+};
 
 // ─── Cards ───────────────────────────────────────────────────────────
 const Tile = ({ id, figure }: { id: ProjectId; figure: ReactNode }) => {
@@ -611,24 +870,21 @@ const Projects = () => {
 
       <div className="k-grid md:grid-cols-2">
         <Mafia />
-        <Tile id="rag-chatbot" figure={<RagFig labels={items["rag-chatbot"].labels} />} />
-        <Tile
-          id="anomaly-detection"
-          figure={<AnomalyFig label={items["anomaly-detection"].labels[0]} alt={items["anomaly-detection"].figAlt} />}
-        />
+        <Tile id="rag-chatbot" figure={<RagFig />} />
+        <Tile id="anomaly-detection" figure={<AnomalyFig />} />
         <Tile id="semantic-search" figure={<SearchFig labels={items["semantic-search"].labels} />} />
         <Tile
           id="agents-ai"
           figure={
             <>
-              <AgentsFig labels={items["agents-ai"].labels} alt={items["agents-ai"].figAlt} />
+              <AgentsFig />
               <div aria-hidden="true" className="mt-4 flex flex-wrap gap-px">
                 {PROVIDERS.map((p, i) => (
                   <span key={p} className="k-chip k-cyc" style={{ animationDelay: `${i}s` }}>
                     {p}
                   </span>
                 ))}
-                <span className="k-fig ml-3 self-center">{items["agents-ai"].labels[3]}</span>
+                <span className="k-fig ml-3 self-center">{items["agents-ai"].labels[9]}</span>
               </div>
             </>
           }
@@ -644,16 +900,9 @@ const Projects = () => {
             <Tags items={projectById("mcp-tools-server").tags} />
             <ProjectLink id="mcp-tools-server" />
           </div>
-          <div>
-            <p className="k-fig m-0 mb-2.5">{mcp.labels[0]}</p>
-            <div aria-hidden="true" className="grid grid-cols-2 gap-px sm:grid-cols-3">
-              {MCP_TOOLS.map((tool, i) => (
-                <span key={tool} className="k-chip k-call" style={{ animationDelay: `${i}s` }}>
-                  {tool}()
-                </span>
-              ))}
-            </div>
-          </div>
+          <figure className="m-0">
+            <McpFig />
+          </figure>
         </article>
       </div>
 

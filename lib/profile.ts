@@ -30,16 +30,18 @@ export type ProjectMeta = {
 
 export const PROJECTS: ProjectMeta[] = [
   {
+    // O Space no Hugging Face ainda roda a versão antiga do jogo: volta a
+    // "demo" com a url https://renanmiq-langgraph-lobisomem.hf.space quando
+    // a engine nova estiver publicada lá.
     id: "mafia",
-    kind: "demo",
-    url: "https://renanmiq-langgraph-lobisomem.hf.space",
-    tags: ["LangGraph", "Multi-agent", "Groq", "Gradio"],
+    kind: "soon",
+    tags: ["Multi-agent", "Groq", "Python"],
   },
   {
     id: "rag-chatbot",
     kind: "demo",
     url: "https://renanmiq-rag-chatbot.hf.space",
-    tags: ["LangGraph", "Qdrant", "Hybrid + Rerank", "FastAPI"],
+    tags: ["LangGraph", "Qdrant", "Hybrid + Rerank", "FastAPI", "Gradio"],
   },
   {
     // Repo ainda privado no GitHub: volta a "code" com a url
@@ -57,24 +59,17 @@ export const PROJECTS: ProjectMeta[] = [
     id: "agents-ai",
     kind: "code",
     url: "https://github.com/RenanMiqueloti/agents-AI",
-    tags: ["LangGraph", "MCP", "LangChain"],
+    tags: ["LangGraph", "HITL", "MCP", "Evals", "Streamlit"],
   },
   {
     id: "mcp-tools-server",
     kind: "code",
     url: "https://github.com/RenanMiqueloti/mcp-tools-server",
-    tags: ["Python", "MCP", "Claude", "LangGraph"],
+    tags: ["Python", "MCP", "Claude", "Streamable HTTP"],
   },
 ];
 
-export const MCP_TOOLS = [
-  "datetime",
-  "calculate",
-  "text_stats",
-  "json_extract",
-  "search_knowledge",
-  "http_get",
-];
+export const MCP_TOOLS = ["datetime_info", "calculate", "text_stats", "json_extract", "http_get"];
 
 export const PROVIDERS = ["Ollama", "Claude", "OpenAI"];
 
