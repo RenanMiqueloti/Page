@@ -388,27 +388,6 @@ html[data-theme="light"] {
     stroke-dashoffset: 0;
   }
 }
-@keyframes k-act {
-  0% {
-    left: -6%;
-    opacity: 0;
-    background: var(--k-tx2);
-  }
-  8% {
-    opacity: 1;
-  }
-  59% {
-    background: var(--k-tx2);
-  }
-  61% {
-    background: var(--k-acc);
-  }
-  100% {
-    left: 104%;
-    opacity: 1;
-    background: var(--k-acc);
-  }
-}
 @keyframes k-hl {
   0%,
   8% {
@@ -626,6 +605,111 @@ html[data-theme="light"] {
   }
 }
 
+/* ─── Lobisomem: rodada na mesa ─────────────────────────────────── */
+.k-wf-fig {
+  border-top: 1px solid var(--k-bsub);
+}
+@media (min-width: 768px) {
+  .k-wf-fig {
+    border-top: 0;
+    border-left: 1px solid var(--k-bsub);
+  }
+}
+@keyframes k-wf-tab0 {
+  0%, 23% { opacity: 1; }
+  26%, 97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes k-wf-tab1 {
+  0%, 23% { opacity: 0; }
+  26%, 73% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+@keyframes k-wf-tab2 {
+  0%, 73% { opacity: 0; }
+  76%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes k-wf-dark {
+  0% { opacity: 0; }
+  5%, 21% { opacity: 0.45; }
+  26%, 100% { opacity: 0; }
+}
+@keyframes k-wf-wolf {
+  0%, 4% { opacity: 0; }
+  8%, 21% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+@keyframes k-wf-atk {
+  0%, 9% { opacity: 1; stroke-dashoffset: 1; }
+  16%, 21% { opacity: 1; stroke-dashoffset: 0; }
+  25%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes k-wf-out {
+  0%, 17% { opacity: 0; }
+  21%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes k-wf-spk {
+  0%, 26% { opacity: 0; }
+  29%, 74% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes k-wf-inl {
+  0%, 29% { opacity: 0; transform: translateX(-26px); }
+  35%, 75% { opacity: 1; transform: none; }
+  79%, 100% { opacity: 0; transform: none; }
+}
+@keyframes k-wf-inr {
+  0%, 33% { opacity: 0; transform: translateX(26px); }
+  39%, 75% { opacity: 1; transform: none; }
+  79%, 100% { opacity: 0; transform: none; }
+}
+@keyframes k-wf-a1 {
+  0%, 39% { opacity: 0; }
+  42%, 75% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
+@keyframes k-wf-mind {
+  0%, 41% { opacity: 0; transform: scale(0.9); }
+  45%, 75% { opacity: 1; transform: none; }
+  79%, 100% { opacity: 0; transform: none; }
+}
+@keyframes k-wf-dot {
+  0%, 45% { opacity: 0.2; }
+  48% { opacity: 1; }
+  51% { opacity: 0.2; }
+  54% { opacity: 1; }
+  57% { opacity: 0.2; }
+  60%, 75% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
+@keyframes k-wf-a2 {
+  0%, 58% { opacity: 0; }
+  61%, 75% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
+@keyframes k-wf-o1 {
+  0%, 60% { opacity: 0; transform: translateY(-8px); }
+  64%, 75% { opacity: 1; transform: none; }
+  79%, 100% { opacity: 0; transform: none; }
+}
+@keyframes k-wf-o2 {
+  0%, 64% { opacity: 0; transform: translateY(-8px); }
+  68%, 78% { opacity: 1; transform: none; }
+  82%, 100% { opacity: 0; transform: none; }
+}
+@keyframes k-wf-vote {
+  0%, 78% { opacity: 1; stroke-dashoffset: 1; }
+  86%, 95% { opacity: 1; stroke-dashoffset: 0; }
+  99%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes k-wf-rev {
+  0%, 86% { opacity: 0; }
+  89%, 96% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .k-ln > span {
     animation: k-up 0.7s var(--k-en) both;
@@ -651,15 +735,25 @@ html[data-theme="light"] {
   .boil.b3 {
     animation-delay: -0.14s;
   }
-  .k-msg {
-    animation: k-act 3s linear infinite;
-  }
-  .k-m2 {
-    animation-delay: -1s;
-  }
-  .k-m3 {
-    animation-delay: -2s;
-  }
+  /* Lobisomem: uma rodada de 12s (noite 0–25%, discussão 25–75%, voto 75–100%). */
+  .k-wf-tab0 { animation: k-wf-tab0 12s linear infinite; }
+  .k-wf-tab1 { animation: k-wf-tab1 12s linear infinite; }
+  .k-wf-tab2 { animation: k-wf-tab2 12s linear infinite; }
+  .k-wf-dark { animation: k-wf-dark 12s linear infinite; }
+  .k-wf-wolf { animation: k-wf-wolf 12s linear infinite; }
+  .k-wf-atk { animation: k-wf-atk 12s linear infinite; }
+  .k-wf-out { animation: k-wf-out 12s linear infinite; }
+  .k-wf-spk { animation: k-wf-spk 12s linear infinite; }
+  .k-wf-inl { animation: k-wf-inl 12s var(--k-ee) infinite; }
+  .k-wf-inr { animation: k-wf-inr 12s var(--k-ee) infinite; }
+  .k-wf-a1 { animation: k-wf-a1 12s linear infinite; }
+  .k-wf-mind { animation: k-wf-mind 12s var(--k-ee) infinite; transform-box: fill-box; transform-origin: center; }
+  .k-wf-dot { animation: k-wf-dot 12s linear infinite; }
+  .k-wf-a2 { animation: k-wf-a2 12s linear infinite; }
+  .k-wf-o1 { animation: k-wf-o1 12s var(--k-ee) infinite; }
+  .k-wf-o2 { animation: k-wf-o2 12s var(--k-ee) infinite; }
+  .k-wf-vote { animation: k-wf-vote 12s linear infinite; }
+  .k-wf-rev { animation: k-wf-rev 12s linear infinite; }
   .k-hl {
     animation: k-hl 5s var(--k-ep) infinite;
   }

@@ -62,12 +62,15 @@ export const en: Messages = {
         flow: ["night", "discussion", "vote"],
         labels: [
           "players at the table, one agent each",
-          "public facts + own secret → speech and vote",
-          "one agent per player",
-          "hidden role",
+          "public facts",
+          "own secret",
+          "thinks privately",
+          "speech",
+          "vote",
           "↺ next round",
         ],
-        figAlt: "Night, discussion and vote cycle",
+        figAlt:
+          "One round at a table of 8 agents. At night, the wolves attack a player. In the discussion, one agent gets the public facts and its own secret, thinks privately and picks its speech and vote. In the vote, the table eliminates a player.",
       },
       "rag-chatbot": {
         title: "rag-chatbot",

@@ -62,12 +62,15 @@ export const pt: Messages = {
         flow: ["noite", "discussão", "voto"],
         labels: [
           "jogadores na mesa, um agente cada",
-          "fatos públicos + segredo → fala e voto",
-          "um agente por jogador",
-          "papel oculto",
+          "fatos públicos",
+          "segredo",
+          "pensa em privado",
+          "fala",
+          "voto",
           "↺ nova rodada",
         ],
-        figAlt: "Ciclo noite, discussão e voto",
+        figAlt:
+          "Uma rodada na mesa de 8 agentes. À noite, os lobos atacam um jogador. Na discussão, um agente recebe os fatos públicos e o próprio segredo, pensa em privado e decide a fala e o voto. No voto, a mesa elimina um jogador.",
       },
       "rag-chatbot": {
         title: "rag-chatbot",

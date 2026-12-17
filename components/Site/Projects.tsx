@@ -123,53 +123,230 @@ const Bar = ({ className = "", style }: { className?: string; style?: CSSPropert
 );
 
 // ─── Lobisomem ───────────────────────────────────────────────────────
-const Cycle = () => {
+// Uma rodada inteira numa figura só: a mesa com 8 agentes passa por noite,
+// discussão e voto. Na discussão, o centro da mesa mostra o que um agente
+// recebe (fatos públicos + segredo), o que ele pensa em privado e o que sai
+// (fala e voto). Sem animação (prefers-reduced-motion), fica parada na
+// discussão, com tudo visível.
+const CX = 180;
+const CY = 200;
+const SEATS = Array.from({ length: 8 }, (_, i) => {
+  const a = ((-90 + i * 45) * Math.PI) / 180;
+  return { x: CX + 130 * Math.cos(a), y: CY + 130 * Math.sin(a) };
+});
+const WOLVES = [1, 4];
+const VICTIM = 7;
+const SPEAKER = 6;
+const VOTERS = [0, 2, 3, 5, 6];
+const VOTED = 4;
+
+/** Segmento entre dois assentos, recuado das bordas. */
+const seg = (a: number, b: number, pad = 22) => {
+  const A = SEATS[a];
+  const B = SEATS[b];
+  const d = Math.hypot(B.x - A.x, B.y - A.y);
+  const ux = (B.x - A.x) / d;
+  const uy = (B.y - A.y) / d;
+  return { x1: A.x + ux * pad, y1: A.y + uy * pad, x2: B.x - ux * pad, y2: B.y - uy * pad };
+};
+
+/** Largura aproximada de um texto mono de 10px + respiro. */
+const chipW = (s: string) => Math.round(s.length * 6.2 + 14);
+
+const Round = () => {
   const { t } = useLocale();
   const it = t.projects.items.mafia;
-  const box = (x: number, y: number, label: string, begin: string) => (
-    <g key={label}>
-      <rect x={x} y={y} width="100" height="32" style={{ fill: v("layer2"), stroke: v("bstr") }} />
-      <rect x={x} y={y} width="100" height="32" opacity="0" style={{ fill: v("acc") }}>
-        <animate
-          attributeName="opacity"
-          values="1;1;0;0"
-          keyTimes="0;0.25;0.33;1"
-          dur="6s"
-          begin={begin}
-          repeatCount="indefinite"
-        />
-      </rect>
-      <text x={x + 50} y={y + 21} style={{ fill: v("tx") }}>
-        {label}
-      </text>
-    </g>
-  );
+  const [facts, secret, think, speech, vote, again] = it.labels.slice(1);
+  const phases = it.flow;
+
+  const tabW = 108;
+  const tabX = (i: number) => 12 + i * (tabW + 6);
+
+  const pair = (a: string, b: string) => {
+    const wa = chipW(a);
+    const wb = chipW(b);
+    const x0 = CX - (wa + 6 + wb) / 2;
+    return { ax: x0, wa, bx: x0 + wa + 6, wb };
+  };
+  const top = pair(facts, secret);
+  const out = pair(speech, vote);
+  const thinkW = chipW(think) + 26;
+  const thinkX = CX - thinkW / 2;
+
+  const seatBox = (i: number) => ({ x: SEATS[i].x - 15, y: SEATS[i].y - 15, width: 30, height: 30 });
+
   return (
     <svg
       role="img"
       aria-label={it.figAlt}
-      viewBox="0 0 320 320"
-      className="k-mono h-auto w-full max-w-[380px]"
-      style={{ fontSize: 13 }}
+      viewBox="0 0 360 380"
+      className="k-mono k-wf h-auto w-full max-w-[440px]"
+      style={{ fontSize: 10 }}
     >
-      <circle cx="160" cy="160" r="120" style={{ fill: "none", stroke: v("bstr"), strokeDasharray: "3 5" }} />
+      {/* fases da rodada */}
+      <g textAnchor="middle" style={{ fontSize: 11 }}>
+        {phases.map((ph, i) => (
+          <g key={ph}>
+            <rect x={tabX(i)} y="8" width={tabW} height="26" style={{ fill: v("layer2") }} />
+            <text x={tabX(i) + tabW / 2} y="25" style={{ fill: v("tx3") }}>
+              {ph}
+            </text>
+            <g className={`k-wf-tab${i}`} style={{ opacity: i === 1 ? 1 : 0 }}>
+              <rect x={tabX(i)} y="8" width={tabW} height="26" style={{ fill: v("acc") }} />
+              <text x={tabX(i) + tabW / 2} y="25" style={{ fill: v("onacc"), fontWeight: 600 }}>
+                {ph}
+              </text>
+            </g>
+          </g>
+        ))}
+      </g>
+
+      {/* mesa */}
+      <circle cx={CX} cy={CY} r="100" style={{ fill: v("bg"), stroke: v("bsub") }} />
+      <circle className="k-wf-dark" cx={CX} cy={CY} r="168" style={{ fill: v("bg"), opacity: 0 }} />
+
+      {/* noite: lobos atacam */}
+      {WOLVES.map((w) => {
+        const l = seg(w, VICTIM);
+        return (
+          <line
+            key={w}
+            className="k-wf-atk"
+            {...l}
+            pathLength={1}
+            style={{ stroke: v("acc"), strokeWidth: 1.5, strokeDasharray: 1, opacity: 0 }}
+          />
+        );
+      })}
+
+      {/* voto: a mesa converge num jogador */}
+      {VOTERS.map((s, k) => {
+        const l = seg(s, VOTED);
+        return (
+          <line
+            key={s}
+            className="k-wf-vote"
+            {...l}
+            pathLength={1}
+            style={{
+              stroke: v("tx2"),
+              strokeWidth: 1.25,
+              strokeDasharray: 1,
+              opacity: 0,
+              animationDelay: `${k * 0.12}s`,
+            }}
+          />
+        );
+      })}
+
+      {/* assentos */}
+      <g textAnchor="middle" style={{ fontSize: 11 }}>
+        {SEATS.map((s, i) => (
+          <g key={i}>
+            <rect {...seatBox(i)} style={{ fill: v("layer2"), stroke: v("bstr") }} />
+            <text x={s.x} y={s.y + 4} style={{ fill: v("tx") }}>
+              {i + 1}
+            </text>
+          </g>
+        ))}
+        {WOLVES.map((w) => (
+          <rect
+            key={w}
+            className="k-wf-wolf"
+            {...seatBox(w)}
+            style={{ fill: v("acc"), fillOpacity: 0.3, stroke: v("acc"), strokeWidth: 2, opacity: 0 }}
+          />
+        ))}
+        <g className="k-wf-out">
+          <rect {...seatBox(VICTIM)} style={{ fill: v("bg"), opacity: 0.75 }} />
+          <text x={SEATS[VICTIM].x} y={SEATS[VICTIM].y + 5} style={{ fill: v("tx3"), fontSize: 16 }}>
+            ×
+          </text>
+        </g>
+        <g className="k-wf-rev" style={{ opacity: 0 }}>
+          <rect {...seatBox(VOTED)} style={{ fill: v("acc") }} />
+          <text x={SEATS[VOTED].x} y={SEATS[VOTED].y + 4} style={{ fill: v("onacc"), fontWeight: 600 }}>
+            {VOTED + 1}
+          </text>
+        </g>
+        <rect
+          className="k-wf-spk"
+          x={SEATS[SPEAKER].x - 20}
+          y={SEATS[SPEAKER].y - 20}
+          width="40"
+          height="40"
+          style={{ fill: "none", stroke: v("acc"), strokeWidth: 2 }}
+        />
+      </g>
+
+      {/* discussão: a cabeça de um agente */}
+      <line
+        className="k-wf-spk"
+        x1={SEATS[SPEAKER].x + 22}
+        y1={CY}
+        x2={thinkX - 4}
+        y2={CY}
+        style={{ stroke: v("acc"), strokeDasharray: "2 3" }}
+      />
       <g textAnchor="middle">
-        {box(110, 24, it.flow[0], "0s")}
-        {box(214, 204, it.flow[1], "2s")}
-        {box(6, 204, it.flow[2], "4s")}
-        <text x="160" y="152" style={{ fill: v("tx3"), fontSize: 11 }}>
-          {it.labels[2]}
-        </text>
-        <text x="160" y="168" style={{ fill: v("tx3"), fontSize: 11 }}>
-          {it.labels[3]}
-        </text>
-        <text x="160" y="300" style={{ fill: v("tx3"), fontSize: 11 }}>
-          {it.labels[4]}
+        <g className="k-wf-inl">
+          <rect x={top.ax} y="150" width={top.wa} height="20" style={{ fill: v("layer2"), stroke: v("bstr") }} />
+          <text x={top.ax + top.wa / 2} y="163.5" style={{ fill: v("tx") }}>
+            {facts}
+          </text>
+        </g>
+        <g className="k-wf-inr">
+          <rect x={top.bx} y="150" width={top.wb} height="20" style={{ fill: v("layer2"), stroke: v("acc") }} />
+          <text x={top.bx + top.wb / 2} y="163.5" style={{ fill: v("acc") }}>
+            {secret}
+          </text>
+        </g>
+        <g className="k-wf-a1" style={{ stroke: v("bstr") }}>
+          <line x1={top.ax + top.wa / 2} y1="172" x2={CX - 8} y2="186" />
+          <line x1={top.bx + top.wb / 2} y1="172" x2={CX + 8} y2="186" />
+        </g>
+        <g className="k-wf-mind">
+          <rect
+            x={thinkX}
+            y="188"
+            width={thinkW}
+            height="24"
+            style={{ fill: v("layer"), stroke: v("tx3"), strokeDasharray: "3 3" }}
+          />
+          <text x={CX - 8} y="203.5" style={{ fill: v("tx2") }}>
+            {think}
+          </text>
+          {[0, 1, 2].map((d) => (
+            <circle
+              key={d}
+              className="k-wf-dot"
+              cx={thinkX + thinkW - 20 + d * 6}
+              cy="200"
+              r="1.6"
+              style={{ fill: v("tx2"), animationDelay: `${d * 0.12}s` }}
+            />
+          ))}
+        </g>
+        <g className="k-wf-a2" style={{ stroke: v("bstr") }}>
+          <line x1={CX - 8} y1="214" x2={out.ax + out.wa / 2} y2="228" />
+          <line x1={CX + 8} y1="214" x2={out.bx + out.wb / 2} y2="228" />
+        </g>
+        <g className="k-wf-o1">
+          <rect x={out.ax} y="230" width={out.wa} height="20" style={{ fill: v("acc") }} />
+          <text x={out.ax + out.wa / 2} y="243.5" style={{ fill: v("onacc"), fontWeight: 600 }}>
+            {speech}
+          </text>
+        </g>
+        <g className="k-wf-o2">
+          <rect x={out.bx} y="230" width={out.wb} height="20" style={{ fill: "none", stroke: v("acc") }} />
+          <text x={out.bx + out.wb / 2} y="243.5" style={{ fill: v("acc") }}>
+            {vote}
+          </text>
+        </g>
+        <text x={CX} y="374" style={{ fill: v("tx3"), fontSize: 11 }}>
+          {again}
         </text>
       </g>
-      <circle r="6" style={{ fill: v("acc") }}>
-        <animateMotion dur="6s" repeatCount="indefinite" path="M160,40 A120,120 0 1,1 159.99,40" />
-      </circle>
     </svg>
   );
 };
@@ -178,9 +355,6 @@ const Mafia = () => {
   const { t } = useLocale();
   const it = t.projects.items.mafia;
   const { ref, n } = useCountUp(8);
-  const msg = (cls: string, left: string) => (
-    <div className={cls} style={{ position: "absolute", top: 17, left, width: 22, height: 14, background: v("tx2") }} />
-  );
   return (
     <article className="k-rv grid md:col-span-2 md:grid-cols-2" style={{ background: v("layer") }}>
       <div className="flex flex-col px-6 py-8 md:px-8 md:py-10">
@@ -198,25 +372,11 @@ const Mafia = () => {
             {it.labels[0]}
           </span>
         </div>
-        <div
-          aria-hidden="true"
-          className="relative mt-5 h-12 overflow-hidden"
-          style={{ borderTop: `1px solid ${v("bsub")}`, borderBottom: `1px solid ${v("bsub")}` }}
-        >
-          <div className="absolute bottom-0 top-0 w-0.5" style={{ left: "60%", background: v("acc") }} />
-          {msg("k-msg", "10%")}
-          {msg("k-msg k-m2", "40%")}
-          {msg("k-msg k-m3", "80%")}
-        </div>
-        <p className="k-fig m-0 mt-1.5">{it.labels[1]}</p>
         <Tags items={projectById("mafia").tags} />
         <ProjectLink id="mafia" big />
       </div>
-      <figure
-        className="m-0 flex items-center justify-center p-6 md:p-8"
-        style={{ borderLeft: `1px solid ${v("bsub")}` }}
-      >
-        <Cycle />
+      <figure className="k-wf-fig m-0 flex items-center justify-center px-4 py-6 md:p-8">
+        <Round />
       </figure>
     </article>
   );
