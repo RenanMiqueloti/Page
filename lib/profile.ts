@@ -30,11 +30,9 @@ export type ProjectMeta = {
 
 export const PROJECTS: ProjectMeta[] = [
   {
-    // O Space no Hugging Face ainda roda a versão antiga do jogo: volta a
-    // "demo" com a url https://renanmiq-langgraph-lobisomem.hf.space quando
-    // a engine nova estiver publicada lá.
     id: "mafia",
-    kind: "soon",
+    kind: "demo",
+    url: "https://renanmiq-langgraph-lobisomem.hf.space",
     tags: ["Multi-agent", "Groq", "Python"],
   },
   {

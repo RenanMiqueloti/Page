@@ -97,9 +97,20 @@ const ProjectLink = ({ id, big }: { id: ProjectId; big?: boolean }) => {
     );
   }
   return (
-    <a href={p.url} target="_blank" rel="noopener noreferrer" onClick={onClick} className="k-lk mt-4 self-start">
-      {label} <span aria-hidden="true">↗</span>
-      <span className="sr-only">({t.a11y.newTab})</span>
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className="k-btn k-btn-sm mt-5 self-start"
+    >
+      <span>
+        {label}
+        <span className="sr-only"> ({t.a11y.newTab})</span>
+      </span>
+      <span className="k-ar" aria-hidden="true">
+        ↗
+      </span>
     </a>
   );
 };
