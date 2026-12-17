@@ -572,7 +572,7 @@ const AnomalyFig = () => {
       {/* treino */}
       <g className="k-from0">
         <rect x="0" y="32" width="150" height="108" style={{ fill: v("layer2"), opacity: 0.5 }} />
-        <text x="6" y="132" style={{ fill: v("tx3"), fontSize: 9.5 }}>
+        <text x="6" y="46" style={{ fill: v("tx3"), fontSize: 9.5 }}>
           {healthy}
         </text>
       </g>
