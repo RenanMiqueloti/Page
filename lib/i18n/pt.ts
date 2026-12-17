@@ -47,7 +47,7 @@ export const pt: Messages = {
   projects: {
     title: "Projetos",
     intro:
-      "Agents, retrieval e ML aplicado, cada um com evals ou métricas medidas. Os projetos profissionais são confidenciais.",
+      "Agents, retrieval e ML aplicado, cada um com evals ou métricas medidas.",
     featured: "destaque",
     kind: { demo: "demo ao vivo", code: "código aberto", soon: "publicação em breve" },
     cta: { demo: "Abrir demo", code: "Ver código" },
@@ -58,11 +58,11 @@ export const pt: Messages = {
       mafia: {
         title: "Lobisomem multi-agente",
         description:
-          "Partida de Lobisomem em que cada jogador é um agente LLM com papel oculto. O LangGraph orquestra noite, discussão e voto com contexto isolado por jogador. Um gate com 19 detectores barra e regenera falas alucinadas: atribuição falsa, phantom corpse, fake-claim e confusão de fase.",
+          "Lobisomem multiagente em que cada jogador é um agente LLM com papel oculto, tentando enganar ou desmascarar os outros. Cada agente conhece só os fatos públicos e o próprio segredo, e decide a fala e o voto pelo que pensa em privado. Tudo roda com modelos gratuitos: três modelos do Groq se revezam e a rodada fecha em menos de um minuto.",
         flow: ["noite", "discussão", "voto"],
         labels: [
-          "detectores de alucinação no gate",
-          "fala alucinada → barrada no gate e regenerada",
+          "jogadores na mesa, um agente cada",
+          "fatos públicos + segredo → fala e voto",
           "um agente por jogador",
           "papel oculto",
           "↺ nova rodada",

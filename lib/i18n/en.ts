@@ -47,7 +47,7 @@ export const en: Messages = {
   projects: {
     title: "Projects",
     intro:
-      "Agents, retrieval and applied ML, each with evals or measured metrics. Professional work stays confidential.",
+      "Agents, retrieval and applied ML, each with evals or measured metrics.",
     featured: "featured",
     kind: { demo: "live demo", code: "open source", soon: "coming soon" },
     cta: { demo: "Open demo", code: "View code" },
@@ -58,11 +58,11 @@ export const en: Messages = {
       mafia: {
         title: "Multi-agent Werewolf",
         description:
-          "A game of Werewolf where every player is an LLM agent with a hidden role. LangGraph runs night, discussion and vote with context isolated per player. A gate with 19 detectors blocks and regenerates hallucinated lines: false attribution, phantom corpse, fake claims and phase confusion.",
+          "A multi-agent Werewolf game where every player is an LLM agent with a hidden role, trying to deceive or unmask the others. Each agent knows only the public facts and its own secret, and picks its speech and vote from what it privately thinks. It all runs on free models: three Groq models take turns, and a round finishes in under a minute.",
         flow: ["night", "discussion", "vote"],
         labels: [
-          "hallucination detectors in the gate",
-          "hallucinated line → blocked at the gate and regenerated",
+          "players at the table, one agent each",
+          "public facts + own secret → speech and vote",
           "one agent per player",
           "hidden role",
           "↺ next round",

@@ -177,7 +177,7 @@ const Cycle = () => {
 const Mafia = () => {
   const { t } = useLocale();
   const it = t.projects.items.mafia;
-  const { ref, n } = useCountUp(19);
+  const { ref, n } = useCountUp(8);
   const msg = (cls: string, left: string) => (
     <div className={cls} style={{ position: "absolute", top: 17, left, width: 22, height: 14, background: v("tx2") }} />
   );
@@ -206,7 +206,7 @@ const Mafia = () => {
           <div className="absolute bottom-0 top-0 w-0.5" style={{ left: "60%", background: v("acc") }} />
           {msg("k-msg", "10%")}
           {msg("k-msg k-m2", "40%")}
-          {msg("k-m3", "80%")}
+          {msg("k-msg k-m3", "80%")}
         </div>
         <p className="k-fig m-0 mt-1.5">{it.labels[1]}</p>
         <Tags items={projectById("mafia").tags} />
