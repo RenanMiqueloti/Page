@@ -616,23 +616,33 @@ html[data-theme="light"] {
   }
 }
 @keyframes k-wf-tab0 {
-  0%, 23% { opacity: 1; }
-  26%, 97% { opacity: 0; }
+  0%, 24.5% { opacity: 1; }
+  25.5%, 99% { opacity: 0; }
   100% { opacity: 1; }
 }
 @keyframes k-wf-tab1 {
-  0%, 23% { opacity: 0; }
-  26%, 73% { opacity: 1; }
-  76%, 100% { opacity: 0; }
+  0%, 24.5% { opacity: 0; }
+  25.5%, 74.5% { opacity: 1; }
+  75.5%, 100% { opacity: 0; }
 }
 @keyframes k-wf-tab2 {
-  0%, 73% { opacity: 0; }
-  76%, 97% { opacity: 1; }
+  0%, 74.5% { opacity: 0; }
+  75.5%, 99% { opacity: 1; }
   100% { opacity: 0; }
+}
+@keyframes k-wf-cap0 {
+  0%, 3% { opacity: 0; }
+  7%, 21% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+@keyframes k-wf-cap2 {
+  0%, 81% { opacity: 0; }
+  84%, 96% { opacity: 1; }
+  99%, 100% { opacity: 0; }
 }
 @keyframes k-wf-dark {
   0% { opacity: 0; }
-  5%, 21% { opacity: 0.45; }
+  5%, 21% { opacity: 0.5; }
   26%, 100% { opacity: 0; }
 }
 @keyframes k-wf-wolf {
@@ -740,6 +750,8 @@ html[data-theme="light"] {
   .k-wf-tab1 { animation: k-wf-tab1 12s linear infinite; }
   .k-wf-tab2 { animation: k-wf-tab2 12s linear infinite; }
   .k-wf-dark { animation: k-wf-dark 12s linear infinite; }
+  .k-wf-cap0 { animation: k-wf-cap0 12s linear infinite; }
+  .k-wf-cap2 { animation: k-wf-cap2 12s linear infinite; }
   .k-wf-wolf { animation: k-wf-wolf 12s linear infinite; }
   .k-wf-atk { animation: k-wf-atk 12s linear infinite; }
   .k-wf-out { animation: k-wf-out 12s linear infinite; }

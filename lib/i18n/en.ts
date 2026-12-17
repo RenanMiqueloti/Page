@@ -67,6 +67,8 @@ export const en: Messages = {
           "thinks privately",
           "speech",
           "vote",
+          "wolves pick a target",
+          "the table votes",
           "↺ next round",
         ],
         figAlt:

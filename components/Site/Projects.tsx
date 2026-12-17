@@ -134,10 +134,10 @@ const SEATS = Array.from({ length: 8 }, (_, i) => {
   const a = ((-90 + i * 45) * Math.PI) / 180;
   return { x: CX + 130 * Math.cos(a), y: CY + 130 * Math.sin(a) };
 });
-const WOLVES = [1, 4];
-const VICTIM = 7;
+const WOLVES = [3, 4];
+const VICTIM = 2;
 const SPEAKER = 6;
-const VOTERS = [0, 2, 3, 5, 6];
+const VOTERS = [1, 5, 6, 7];
 const VOTED = 4;
 
 /** Segmento entre dois assentos, recuado das bordas. */
@@ -156,7 +156,7 @@ const chipW = (s: string) => Math.round(s.length * 6.2 + 14);
 const Round = () => {
   const { t } = useLocale();
   const it = t.projects.items.mafia;
-  const [facts, secret, think, speech, vote, again] = it.labels.slice(1);
+  const [facts, secret, think, speech, vote, nightCap, voteCap, again] = it.labels.slice(1);
   const phases = it.flow;
 
   const tabW = 108;
@@ -203,7 +203,15 @@ const Round = () => {
 
       {/* mesa */}
       <circle cx={CX} cy={CY} r="100" style={{ fill: v("bg"), stroke: v("bsub") }} />
-      <circle className="k-wf-dark" cx={CX} cy={CY} r="168" style={{ fill: v("bg"), opacity: 0 }} />
+      <rect className="k-wf-dark" x="0" y="44" width="360" height="318" style={{ fill: v("bg"), opacity: 0 }} />
+      <g textAnchor="middle" style={{ fontSize: 10 }}>
+        <text className="k-wf-cap0" x={CX} y={CY + 4} style={{ fill: v("tx2"), opacity: 0 }}>
+          {nightCap}
+        </text>
+        <text className="k-wf-cap2" x={CX} y={CY + 4} style={{ fill: v("tx2"), opacity: 0 }}>
+          {voteCap}
+        </text>
+      </g>
 
       {/* noite: lobos atacam */}
       {WOLVES.map((w) => {
