@@ -546,11 +546,11 @@ const SIGNAL = (() => {
   const pts: string[] = [];
   for (let i = 0; i <= 72; i++) {
     const x = i * 5;
-    const base = x < 200 ? 116 : Math.max(116 - (x - 200), 50);
-    const amp = x < 200 ? 5 : 7;
+    const base = x < 210 ? 122 : Math.max(122 - (x - 210) * 1.1, 64);
+    const amp = x < 210 ? 5 : 6;
     let y = base + (rnd() - 0.5) * 2 * amp;
-    if (x >= 255) y = Math.min(y, 66);
-    if (x === 350) y = 34;
+    if (x >= 255) y = Math.min(y, 77);
+    if (x === 350) y = 52;
     pts.push(`${x},${y.toFixed(1)}`);
   }
   return pts.join(" ");
@@ -576,8 +576,8 @@ const AnomalyFig = () => {
           {healthy}
         </text>
       </g>
-      <line className="k-grow0" x1="0" y1="70" x2="360" y2="70" style={{ stroke: v("acc"), strokeDasharray: "6 4", ...d(0.8) }} />
-      <text x="6" y="64" style={{ fill: v("acc") }}>
+      <line className="k-grow0" x1="0" y1="82" x2="360" y2="82" style={{ stroke: v("acc"), strokeDasharray: "6 4", ...d(0.8) }} />
+      <text x="6" y="76" style={{ fill: v("acc") }}>
         {p99}
       </text>
 
@@ -592,8 +592,8 @@ const AnomalyFig = () => {
       {/* detecção */}
       <g className="k-an-alert">
         <line x1="250" y1="34" x2="250" y2="146" style={{ stroke: v("acc"), strokeDasharray: "2 3" }} />
-        <circle className="k-ping" cx="250" cy="64" r="4" style={{ fill: "none", stroke: v("acc"), strokeWidth: 2 }} />
-        <circle cx="250" cy="64" r="3" style={{ fill: v("acc") }} />
+        <circle className="k-ping" cx="250" cy="82" r="4" style={{ fill: "none", stroke: v("acc"), strokeWidth: 2 }} />
+        <circle cx="250" cy="82" r="3" style={{ fill: v("acc") }} />
         <text x="244" y="44" textAnchor="end" style={{ fill: v("acc") }}>
           {alert}
         </text>
@@ -730,7 +730,7 @@ const AgentsFig = () => {
           {saved}
         </text>
       </g>
-      <text className="k-on1" x="206" y="80" textAnchor="middle" style={{ fill: v("acc"), opacity: 0, ...d(0.9) }}>
+      <text className="k-on1" x="196" y="80" textAnchor="middle" style={{ fill: v("acc"), opacity: 0, ...d(0.9) }}>
         <tspan className="k-blk">{waits}</tspan>
       </text>
 
