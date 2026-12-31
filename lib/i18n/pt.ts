@@ -89,17 +89,6 @@ export const pt: Messages = {
         figAlt: "O modelo aprende só com vibração saudável e fixa o limiar p99. O sinal degrada, cruza o limiar e dispara o alerta 47 horas antes da falha. O SHAP mostra o peso de cada feature no alerta.",
         stats: [["0.87", "AUC"], ["47 h", "de antecedência"], ["69%", "recall no período degradado"], ["1%", "alarme falso"]],
       },
-      "semantic-search": {
-        title: "semantic-search-arxiv",
-        description:
-          "Busca em PT-BR ou inglês sobre 74 papers de IA, 100% local: embeddings multilingual-e5 + BM25 fundidos por RRF. O cross-encoder foi testado e removido porque o eval mostrou que não ajudava nesse corpus.",
-        flow: ["e5 + BM25", "RRF", "top-k"],
-        labels: ["multilingual-e5", "BM25", "RRF → top-k"],
-        stats: [
-          ["97%", "Recall@5"],
-          ["~12 ms", "por consulta"],
-        ],
-      },
       "agents-ai": {
         title: "agents-AI",
         description: "Painel com 5 agentes de IA em LangGraph: básico, com memória, com ferramentas, RAG e com aprovação humana. O agente de aprovação pausa o grafo, guarda o estado, espera o seu ok e retoma do ponto exato. Inclui MCP server próprio com 4 ferramentas, 25 evals com LLM-as-judge e troca de modelo entre Ollama, Claude e OpenAI.",

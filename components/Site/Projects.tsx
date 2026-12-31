@@ -129,10 +129,6 @@ const Stats = ({ stats }: { stats?: [string, string][] }) =>
     </div>
   ) : null;
 
-const Bar = ({ className = "", style }: { className?: string; style?: CSSProperties }) => (
-  <div className={className} style={{ height: 8, ...style }} />
-);
-
 // ─── Lobisomem ───────────────────────────────────────────────────────
 // Uma rodada inteira numa figura só: a mesa com 8 agentes passa por noite,
 // discussão e voto. Na discussão, o centro da mesa mostra o que um agente
@@ -646,38 +642,6 @@ const AnomalyFig = () => {
 };
 
 
-// ─── semantic search ─────────────────────────────────────────────────
-const SearchFig = ({ labels }: { labels: string[] }) => {
-  const col = (bars: ReactNode, label: string) => (
-    <div>
-      <div className="flex h-[72px] flex-col gap-1.5">{bars}</div>
-      <p className="m-0 mt-2.5">{label}</p>
-    </div>
-  );
-  return (
-    <div aria-hidden="true" className="k-fig mt-6 grid grid-cols-3 gap-4 md:gap-6">
-      {col(
-        ["90%", "70%", "55%", "40%"].map((w) => (
-          <Bar key={w} className="k-fuse" style={{ width: w, background: v("tx2"), ["--dx" as string]: "60px" }} />
-        )),
-        labels[0],
-      )}
-      {col(
-        ["80%", "75%", "50%", "30%"].map((w) => (
-          <Bar key={w} className="k-fuse" style={{ width: w, background: v("layer2"), ["--dx" as string]: "-60px" }} />
-        )),
-        labels[1],
-      )}
-      {col(
-        ["95%", "78%", "60%", "42%"].map((w, i) => (
-          <Bar key={w} className="k-merge" style={{ width: w, background: v("acc"), animationDelay: `${i * 0.1}s` }} />
-        )),
-        labels[2],
-      )}
-    </div>
-  );
-};
-
 // ─── agents-AI ───────────────────────────────────────────────────────
 // escolhe: o painel passa pelos 5 agentes e para no de aprovação (HITL).
 // pausa: interrupt() para o grafo, o MemorySaver guarda o estado e espera.
@@ -871,7 +835,6 @@ const Tile = ({ id, figure }: { id: ProjectId; figure: ReactNode }) => {
 const Projects = () => {
   const { t } = useLocale();
   const items = t.projects.items;
-  const mcp = items["mcp-tools-server"];
   return (
     <section id="projects" className="k-section">
       <div className="k-head k-rv">
@@ -883,7 +846,6 @@ const Projects = () => {
         <Mafia />
         <Tile id="rag-chatbot" figure={<RagFig />} />
         <Tile id="anomaly-detection" figure={<AnomalyFig />} />
-        <Tile id="semantic-search" figure={<SearchFig labels={items["semantic-search"].labels} />} />
         <Tile
           id="agents-ai"
           figure={
@@ -900,21 +862,7 @@ const Projects = () => {
             </>
           }
         />
-        <article
-          className="k-rv grid items-center gap-8 p-6 md:col-span-2 md:grid-cols-2 md:gap-12 md:p-8"
-          style={{ background: v("layer") }}
-        >
-          <div className="flex flex-col">
-            <Status id="mcp-tools-server" />
-            <h3 className="k-h3">{mcp.title}</h3>
-            <p className="k-p">{mcp.description}</p>
-            <Tags items={projectById("mcp-tools-server").tags} />
-            <ProjectLink id="mcp-tools-server" />
-          </div>
-          <figure className="m-0">
-            <McpFig />
-          </figure>
-        </article>
+        <Tile id="mcp-tools-server" figure={<McpFig />} />
       </div>
 
       <div className="k-rv mt-4 flex flex-wrap items-center justify-between gap-4">

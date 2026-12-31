@@ -89,17 +89,6 @@ export const en: Messages = {
         figAlt: "The model learns from healthy vibration only and sets the p99 threshold. The signal degrades, crosses the threshold and raises the alert 47 hours before the failure. SHAP shows the weight of each feature in the alert.",
         stats: [["0.87", "AUC"], ["47 h", "of lead time"], ["69%", "recall on degraded data"], ["1%", "false alarms"]],
       },
-      "semantic-search": {
-        title: "semantic-search-arxiv",
-        description:
-          "Search in Portuguese or English over 74 AI papers, fully local: multilingual-e5 embeddings + BM25 fused with RRF. A cross-encoder was tested and removed because the eval showed it didn't help on this corpus.",
-        flow: ["e5 + BM25", "RRF", "top-k"],
-        labels: ["multilingual-e5", "BM25", "RRF → top-k"],
-        stats: [
-          ["97%", "Recall@5"],
-          ["~12 ms", "per query"],
-        ],
-      },
       "agents-ai": {
         title: "agents-AI",
         description: "A panel of 5 AI agents in LangGraph: basic, with memory, with tools, RAG and with human approval. The approval agent pauses the graph, saves its state, waits for your ok and resumes from the exact point. Includes a custom MCP server with 4 tools, 25 LLM-as-judge evals and model switching between Ollama, Claude and OpenAI.",
