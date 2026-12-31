@@ -12,7 +12,6 @@ export type ProjectId =
   | "mafia"
   | "rag-chatbot"
   | "anomaly-detection"
-  | "semantic-search"
   | "agents-ai"
   | "mcp-tools-server";
 
@@ -33,7 +32,7 @@ export const PROJECTS: ProjectMeta[] = [
     id: "mafia",
     kind: "demo",
     url: "https://renanmiq-langgraph-lobisomem.hf.space",
-    tags: ["Multi-agent", "Groq", "Python"],
+    tags: ["Multi-agent", "Gemini + Groq", "Python"],
   },
   {
     id: "rag-chatbot",
@@ -47,11 +46,6 @@ export const PROJECTS: ProjectMeta[] = [
     id: "anomaly-detection",
     kind: "soon",
     tags: ["IsolationForest", "PyTorch", "SHAP", "Streamlit"],
-  },
-  {
-    id: "semantic-search",
-    kind: "soon",
-    tags: ["multilingual-e5", "BM25", "RRF", "Evals", "Gradio"],
   },
   {
     id: "agents-ai",
